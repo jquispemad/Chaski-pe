@@ -1,6 +1,6 @@
 Shader "Chasqui/Texto de letreros" {
  Properties {_MainTex("Font",2D)="white"{} _Color("Color",Color)=(1,1,1,1)}
- SubShader {Tags {"Queue"="Transparent" "RenderType"="Transparent"} Lighting Off Cull Off ZWrite Off ZTest LEqual Blend SrcAlpha OneMinusSrcAlpha
+ SubShader {Tags {"Queue"="AlphaTest" "RenderType"="TransparentCutout"} Lighting Off Cull Back ZWrite On ZTest LEqual Blend SrcAlpha OneMinusSrcAlpha
  Pass {CGPROGRAM
  #pragma vertex vert
  #pragma fragment frag
@@ -13,6 +13,7 @@ Shader "Chasqui/Texto de letreros" {
  float2 paso=_MainTex_TexelSize.xy*2.5;
  float arriba=tex2D(_MainTex,i.uv+paso).a;
  float abajo=tex2D(_MainTex,i.uv-paso).a;
+ clip(max(a,abajo*.85)-.12);
  // Dark recessed centre, shaded upper cut and a warm lower bevel.
  float borde=saturate((abajo-a)*3);
  float3 tallado=lerp(float3(.075,.033,.012),float3(.72,.47,.22),borde);

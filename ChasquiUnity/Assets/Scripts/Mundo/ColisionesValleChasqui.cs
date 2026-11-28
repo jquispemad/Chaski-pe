@@ -1,8 +1,46 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public static class ColisionesValleChasqui
 {
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    static void RegistrarRocas()
+    {
+        SceneManager.sceneLoaded -= AsegurarRocas;
+        SceneManager.sceneLoaded += AsegurarRocas;
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void AsegurarRocasIniciales() => AsegurarRocas(SceneManager.GetActiveScene(), LoadSceneMode.Single);
+
+    static void AsegurarRocas(Scene escena, LoadSceneMode modo)
+    {
+        if (!escena.IsValid() || !escena.isLoaded) return;
+        foreach (var raiz in escena.GetRootGameObjects())
+        foreach (var filtro in raiz.GetComponentsInChildren<MeshFilter>(true))
+        {
+            if (filtro.sharedMesh == null || filtro.GetComponent<MeshRenderer>() == null ||
+                filtro.GetComponentInParent<ChasquiMovimiento>() != null) continue;
+
+            string nombre = filtro.name;
+            if (!nombre.StartsWith("Roca", StringComparison.OrdinalIgnoreCase) &&
+                !nombre.StartsWith("Piedra", StringComparison.OrdinalIgnoreCase) &&
+                !nombre.StartsWith("Montaña · recodo", StringComparison.OrdinalIgnoreCase)) continue;
+
+            // Las mallas abiertas o cóncavas pueden dejar entrar al controlador por su cara interior.
+            // La caja usa las dimensiones reales de la malla y ofrece una parte superior firme.
+            var caja = filtro.GetComponent<BoxCollider>();
+            if (caja == null) caja = filtro.gameObject.AddComponent<BoxCollider>();
+            caja.center = filtro.sharedMesh.bounds.center;
+            caja.size = filtro.sharedMesh.bounds.size;
+            caja.isTrigger = false;
+            caja.enabled = true;
+            foreach (var malla in filtro.GetComponents<MeshCollider>()) malla.enabled = false;
+        }
+        Physics.SyncTransforms();
+    }
+
     public static bool EsSolido(MeshFilter filtro)
     {
         string n=filtro.name;
@@ -34,12 +72,12 @@ public static class ColisionesValleChasqui
                 tronco.height=3.2f;tronco.radius=.23f;tronco.isTrigger=false;tronco.enabled=true;
                 continue;
             }
-            // Use actual rock geometry: tops remain available to land on.
+            // Las rocas necesitan un volumen cerrado para bloquear también sus caras interiores.
             bool malla=filtro.name.StartsWith("Roca");
             var existente=filtro.GetComponent<Collider>();
             if(existente==null)
             {
-                if(malla)filtro.gameObject.AddComponent<MeshCollider>().sharedMesh=filtro.sharedMesh;
+                if(malla)filtro.gameObject.AddComponent<BoxCollider>();
                 else
                 {
                     var caja=filtro.gameObject.AddComponent<BoxCollider>();
@@ -47,7 +85,17 @@ public static class ColisionesValleChasqui
                 }
                 nuevos++;
             }
-            foreach(var c in filtro.GetComponents<Collider>()){c.enabled=true;c.isTrigger=false;}
+            if(malla)
+            {
+                var caja=filtro.GetComponent<BoxCollider>();
+                if(caja==null){caja=filtro.gameObject.AddComponent<BoxCollider>();nuevos++;}
+                caja.center=filtro.sharedMesh.bounds.center;caja.size=filtro.sharedMesh.bounds.size;
+            }
+            foreach(var c in filtro.GetComponents<Collider>())
+            {
+                if(malla&&c is MeshCollider){c.enabled=false;continue;}
+                c.enabled=true;c.isTrigger=false;
+            }
         }
         // Disable the old duplicate colliders on the tree roots.
         foreach(var raiz in escena.GetRootGameObjects())

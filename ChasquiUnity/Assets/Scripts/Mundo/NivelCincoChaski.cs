@@ -258,7 +258,7 @@ public sealed class NivelCincoChaski:MonoBehaviour
                 if(Boton(new Rect(r.x+60,r.y+350,250,60),"Repetir nivel"))Reiniciar();
                 if(Boton(new Rect(r.x+335,r.y+350,250,60),"Menú principal"))Cargar("InicioChaski");
                 GUI.enabled=Application.CanStreamedLevelBeLoaded("Nivel06_OjosPuma");if(Boton(new Rect(r.x+610,r.y+350,250,60),"Siguiente nivel"))SiguienteNivel();GUI.enabled=true;
-                GUI.Label(new Rect(r.x+65,r.y+445,790,60),"Nivel 4 en preparación · Registro: "+(registroLeido?"encontrado":"pendiente"),Estilo(21));
+                 GUI.Label(new Rect(r.x+65,r.y+445,790,60),"Siguiente destino: el bosque del puma · Registro: "+(registroLeido?"encontrado":"pendiente"),Estilo(21));
             }
             else if(pausa)
             {

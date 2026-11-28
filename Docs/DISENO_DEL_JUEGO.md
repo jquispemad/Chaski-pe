@@ -2,21 +2,56 @@
 
 **Videojuego de aventura, acción y supervivencia histórica**
 
-**Ambientación:** Imperio incaico, siglo XV.  
-**Recorrido principal:** Cusco → Apurímac → Vilcashuamán (Ayacucho).  
+**Ambientación:** Tawantinsuyu durante la crisis de 1532–1533. La misión de Wayra es ficción; la captura y la muerte de Atahualpa pertenecen al contexto histórico documentado.
+**Recorrido principal:** Cusco → Apurímac → Vilcashuamán → vertiente occidental → costa central. Las distancias entre regiones se comprimen mediante relevos y transiciones de tiempo, sin presentarlas como una sola carrera de Wayra.
 **Personaje principal:** Wayra («viento» en quechua), un joven chasqui que recibe su primera misión oficial.
 
 ## Dirección del proyecto
 
-**Inicio implementado:** `Assets/Scenes/Inicio/InicioChaski.unity` es la primera escena de la compilación y el punto de inicio de Play. Incluye portada, menú principal, resumen narrativo sin revelar el final, historieta ilustrada de tres páginas con nueve textos, volumen general persistente y navegación hacia los dos niveles existentes. Nueva partida reproduce la historieta (con opción de omitir) y comienza el nivel 1; Continuar usa el progreso disponible. Las ilustraciones son fondos; los textos y botones son interactivos en Unity. No incluye voces grabadas ni los niveles 3–12.
+**Inicio implementado:** `Assets/Scenes/Inicio/InicioChaski.unity` contiene portada, menú principal, resumen narrativo, historieta ilustrada y controles de volumen. Nueva partida reproduce la historieta (con opción de omitir) y comienza el nivel 1; Continuar utiliza el progreso disponible. Las ilustraciones son fondos y los textos y botones son interactivos en Unity. La navegación hacia los niveles existentes requiere una revisión integral después de los cambios de campaña descritos aquí; no afirmar que los niveles 7–12 ya están construidos.
 
-La historia de Wayra transcurre en el siglo XV. Su misión y el sabotaje de las postas son ficticios. Cusco, Apurímac y Vilcashuamán orientan el viaje. Los mapas comprimen el recorrido y los relevos permiten mostrar el paso del tiempo entre tramos.
+La historia de Wayra transcurre en 1533. Su misión, el desvío local de mensajes y los personajes son ficticios. Cusco, Apurímac y Vilcashuamán orientan la ruta antes del descenso a la costa; cada mapa representa solo un tramo, con relevos y el paso de días entre regiones. El juego no presentará una conspiración inventada como explicación histórica de la caída del Tawantinsuyu.
 
 La introducción es una historieta. La **primera escena jugable** es el pueblo en **2.5D**. Wayra y el entorno usan modelos 3D, y el jugador avanza o retrocede por el eje del sendero, sin desplazamiento lateral ni movimiento libre en profundidad. La cámara mira desde un costado y sigue a Wayra suavemente por el sendero, con ángulo y altura constantes. Wayra queda cerca del centro y se deja algo de espacio para ver los obstáculos que vienen. El ratón no gira la cámara. Esta sección dura unos tres minutos y culmina con la entrega del quipu.
 
 El **nivel 2** continúa en tercera persona en un recorrido diseñado para su misión. **Nivel01_Valle** queda como borrador de referencia. De él podemos reutilizar el personaje, senderos, piedras, vegetación, letreros, casas, materiales y el puente pequeño según lo que necesite cada nivel. El gran puente del nivel 4 tendrá su propio cruce. Antes de devolver el control en el nivel 2, un plano muestra la salida de la posta desde atrás de Wayra y aparecen las ayudas de cámara y salto.
 
-**Implementación actual.** Unity 6000.3.24f1 ya tiene el Valle en 3D, movimiento, salto, agacharse y cámara con ratón. El pueblo lateral, la historieta, el cambio de escena y los demás niveles se describen como diseño pendiente.
+**Implementación actual.** El proyecto tiene escenas de trabajo para los niveles 1–6, además del Valle como borrador reutilizable. Este documento es la dirección narrativa y jugable; no certifica que cada escena esté completa. Los niveles 7–12 están descritos aquí para construirlos posteriormente.
+
+## Resumen de los 12 niveles
+
+1. **La primera misión:** Wayra atraviesa su pueblo en 2.5D, aprende a saltar y agacharse, y recibe en la posta su primer quipu y recado oral.
+2. **El primer recorrido:** Sale del pueblo, cruza cultivos y un puente de ichu, entrega el aviso en otra posta y descubre que falta el relevista esperado.
+3. **El valle de los vientos:** Sigue la pista por un valle ventoso, administra coca, cancha, ch’arki y agua, cruza el arroyo y pregunta por el chaski desaparecido.
+4. **El puente del abismo:** Desciende por la quebrada, supera un largo puente de fibras y encuentra la chuspa y la sandalia abandonadas del corredor.
+5. **La montaña sagrada:** Asciende desde ese hallazgo, esquiva un desprendimiento y llega a un tambo donde un viajero herido le habla de ataques a las postas.
+6. **Los ojos del puma:** Cruza un bosque andino, evita a un puma y aprende a usar la huaraca para ahuyentar peligros sin detener su misión.
+7. **La senda de la neblina:** Sale del campamento del puma, cruza un bosque nuboso y aprende a orientarse entre bancos de niebla sin perder el sendero.
+8. **El filo de los riscos:** Recorre una cornisa y un paso de piedra hasta una posta dañada; rescata el registro que indica un desvío de los mensajes.
+9. **El tambo de la puna:** Asciende a una planicie fría de altura, gestiona abrigo y provisiones y compara su quipu con una copia sospechosa.
+10. **El descenso vigilado:** Desciende por quebradas de la vertiente occidental mientras hombres armados intentan interceptar el quipu auténtico.
+11. **Donde termina la montaña:** Cruza las lomas con garúa, alcanza el valle costero y ve por primera vez el mar; reúne pruebas antes de la entrega.
+12. **El silencio del pututu:** Llega a una posta administrativa de la costa, descubre quién desvió mensajes locales y entrega el quipu; la noticia histórica de la muerte de Atahualpa llega por otro relevo y Wayra vuelve a activar la red de mensajeros.
+
+Los niveles 1–6 cuentan con escenas de trabajo que requieren pruebas y mejoras antes de considerarse definitivas. Los niveles 7–12 son diseño pendiente de implementación. La intriga, los personajes, la ruta concreta y el sabotaje son ficción situada en 1533. El viaje entre la sierra y la costa abarca más distancia y tiempo que lo mostrado en cada mapa; las transiciones y los relevos lo harán explícito.
+
+## Historia completa de Wayra
+
+En 1533, mientras las noticias de la crisis del Tawantinsuyu viajan de posta en posta, Wayra recibe su primer encargo como chasqui cerca de Cusco. Debe llevar un quipu y repetir un recado oral a través de una cadena de relevos. Su madre le entrega comida para el camino; el encargado de la posta le recuerda que el mensaje importa tanto como la persona que lo lleva. Wayra cree que su tarea terminará en la siguiente estación.
+
+Allí falta el relevista esperado. Nadie sabe con certeza si se perdió, huyó o fue detenido. Wayra continúa hacia el valle de los vientos y encuentra indicios contradictorios: una posta sin respuesta, personas que preguntan por los corredores y señales alteradas. Aprende a administrar cancha, ch’arki, agua y coca. Cruza una quebrada por un puente de fibras y halla la chuspa y una sandalia de otro chasqui. No encuentra un cuerpo ni afirma que el dueño haya muerto.
+
+El ascenso a la montaña lo lleva hasta un viajero herido. Este vio hombres buscando mensajeros, pero ignora quién los envió. Wayra entra en el bosque, evita a un puma y usa la huaraca para alejarlo sin matarlo. Un guardián del sendero le indica el camino a una posta cubierta de niebla. Allí la señal del pututu ha sido interrumpida. Wayra restaura la señal y oye una respuesta débil desde las rocas.
+
+La ruta siguiente atraviesa riscos y un tambo dañado. Wayra auxilia a dos supervivientes y recupera un registro de entregas que muestra que algunos bultos y avisos fueron desviados. En la puna, una especialista en quipus compara ese registro con el que Wayra protege y con una copia presentada por otro mensajero. Identifica una alteración local de la ruta y le pide llevar el aviso auténtico a una encargada de confianza del valle costero. El significado de los nudos en esta escena pertenece a la ficción y lo explica una especialista del relato; el jugador no «descifra» quipus históricos por intuición.
+
+Wayra desciende por quebradas vigiladas. Quienes quieren arrebatarle el quipu conocen los caminos y usan señales robadas. Él los evita, distrae a algunos con la huaraca y escapa por un paso antiguo. Tras varios días y relevos entre regiones, atraviesa lomas con garúa, llega a un valle cultivado y ve el océano Pacífico por primera vez. La encargada del depósito costero confirma que una parte de las entregas fue redirigida antes de llegar al puesto administrativo.
+
+En la última posta, Wayra encuentra la cuerda de señal cortada y a un guardia herido. Reúne testimonios y marcas de carga, protege el quipu auténtico y muestra las pruebas a un quipucamayoc. Un funcionario ficticio intentó aprovechar la crisis para desviar mensajes de su región. Su detención permite restaurar esa señal, pero no explica ni resuelve la guerra ni la invasión que afectan al Tawantinsuyu. Wayra toca el pututu, recibe respuesta desde otras postas y entrega copias corregidas a dos relevistas.
+
+Entonces llega desde el norte un chasqui agotado con una noticia histórica: Atahualpa murió en Cajamarca. Wayra no presencia el hecho ni puede cambiarlo. Permanece en el camino con quienes todavía llevan avisos hacia la sierra y la costa. La cámara deja a los dos relevistas corriendo, mientras otra nota de pututu responde desde lejos. La historia termina con pérdida e incertidumbre, y con personas que siguen comunicándose.
+
+**Separación entre historia y ficción.** La red vial andina, la función de los mensajeros, la captura de Atahualpa en 1532 y su muerte en julio de 1533 pertenecen al contexto histórico [H1, H3, H11]. Wayra, su familia, sus compañeros, el funcionario, los mensajes particulares, las conversaciones y la secuencia concreta de lugares son ficción. No llamar «últimos chasquis» a un grupo documentado ni atribuirles un final individual que las fuentes no sostienen.
 
 ## INTRODUCCIÓN — HISTORIETA INICIAL
 
@@ -249,7 +284,7 @@ Los coleccionables son opcionales. El nivel se puede repetir y el guardado impid
 
 Al terminar el nivel 2, la responsable de la posta recibe el recado sobre el río y encarga a Wayra seguir hasta la estación del valle porque el relevista no ha regresado. Al comenzar el nivel 3, Wayra ya lleva ese aviso; no se repite la entrega ni aparece otro emisor. Wayra conserva este encargo como objeto de misión; el quipu anterior ya fue recibido. No duplicar quipus entre escenas ni presentar el nuevo registro como una traducción escrita de cada frase.
 
-El nivel introduce indicios de personas que observan los caminos. Su identidad todavía es desconocida. La trama continúa en el siglo XV: no mostrar españoles, armas de fuego ni noticias sobre Atahualpa. Los hechos y personajes de esta aventura son ficticios.
+El nivel introduce indicios de personas que observan los caminos. Su identidad todavía es desconocida. La misión transcurre en 1533, pero Wayra aún no conoce la noticia que llegará al final. No mostrar armas de fuego ni una batalla española en este tramo: los hechos y personajes locales de la aventura son ficticios.
 
 #### Estructura y ritmo del recorrido
 
@@ -486,7 +521,7 @@ El objetivo es una versión estable en el equipo actual. No prometer ausencia ab
 
 **Estado:** primera versión jugable construida en Unity el 18 de noviembre de 2026. Escena `Assets/Scenes/Campana/Nivel04_PuenteAbismo.unity`, conectada al botón Siguiente del nivel 3 y a Continuar en el menú. Incluye el mirador compartido, descenso, puente de ichu de 36 metros, marcha cuidadosa, viento sobre cuerdas y personaje, río al fondo, controles, inventario persistente, alimentos, pausa, caídas mortales, reintento y examen animado de pertenencias con subtítulos y manta final.
 
-**Verificación realizada:** 145/145 muestras del piso del puente con apoyo, recorrido automatizado mediante el mismo controlador del personaje hasta la otra orilla y los controles, muerte por caída de más de seis metros y por caer al abismo, reaparición en el último control, cursor libre en pausa, consumo de cancha y final tras examinar los objetos. El nivel 5 permanece deshabilitado mientras no exista. La duración de 5–7 minutos y el rendimiento sostenido requieren medir partidas humanas; no se han validado como resultados.
+**Verificación realizada en una etapa anterior:** 145/145 muestras del piso del puente con apoyo, recorrido automatizado mediante el mismo controlador del personaje hasta la otra orilla y los controles, muerte por caída de más de seis metros y por caer al abismo, reaparición en el último control, cursor libre en pausa, consumo de cancha y final tras examinar los objetos. La referencia antigua a un nivel 5 inexistente ya no aplica: comprobar ahora que Siguiente carga su escena de trabajo. La duración de 5–7 minutos y el rendimiento sostenido requieren medir partidas humanas; no se han validado como resultados.
 
 **Acabado y límites actuales:** locomoción y gestos utilizan el rig existente. Se conserva el piso curvo estable y se limita el movimiento a cuerdas superiores, compensación corporal y ropa para no separar los pies del apoyo. No se simula estructuralmente todo el puente con cuerpos rígidos. Los diálogos son escritos; no hay voces grabadas.
 
@@ -680,14 +715,14 @@ Agrupar fibras y rocas lejanas, reutilizar materiales y limitar sombras pequeña
 7. Esc pausa presentación, movimiento, consumo y examen; los botones aceptan clic sin capturar la cámara.
 8. Inventario y controles sobreviven a reintentos y cambios de escena sin duplicaciones.
 9. El registro es opcional y el hallazgo final solo se completa una vez.
-10. La manta final y el botón siguiente gestionan correctamente un nivel 5 todavía no construido.
+10. La manta final y el botón siguiente cargan el nivel 5 existente después de guardar la finalización.
 11. Medir una primera partida para ajustar la duración; probar varios minutos en la computadora del proyecto y revisar consola, memoria y rendimiento.
 
 ### NIVEL 5 — La montaña sagrada
 
-**Estado:** diseño detallado pendiente de implementación en Unity. Este apartado no significa que exista todavía una escena jugable del nivel 5.
+**Estado:** existe una escena de trabajo en Unity. Este apartado describe el diseño objetivo y sus comprobaciones, no certifica que todas las animaciones y encuentros estén terminados.
 
-**Escena prevista:** `Assets/Scenes/Campana/Nivel05_MontanaSagrada.unity`.
+**Escena:** `Assets/Scenes/Campana/Nivel05_MontanaSagrada.unity`.
 **Modalidad:** 3D en tercera persona, con seguimiento y giro de cámara mediante ratón.
 **Duración objetivo:** 5–7 minutos en una primera partida, incluidos observación y encuentro final. Medir jugando; no conseguir esa duración con esperas obligatorias.
 **Recorrido orientativo:** unos 450 metros de sendero ascendente con curvas. Las distancias de los tramos se miden sobre el camino, no desde la cámara ni en línea recta hasta el destino.
@@ -713,7 +748,7 @@ Al ascender encuentra un sendero parcialmente cubierto por piedras y una pequeñ
 
 El viajero no es una copia del encargado del nivel 3 ni del personaje que entregó el mensaje en el nivel 2. Usa ropa de viaje sencilla, sin la capa y los distintivos del protagonista; está sentado con una venda de tela en la pierna. Su lesión no se representa con una animación de muerte ni con sangre exagerada.
 
-Este nivel no revela al responsable del sabotaje, no confirma el destino del relevista y no adelanta el mensaje falso del nivel 9. El nombre «La montaña sagrada» expresa el tono del lugar ficticio; no inventar el nombre de un santuario real ni presentar la trama como un episodio documentado.
+Este nivel no revela al responsable del desvío de mensajes, no confirma el destino del relevista y no adelanta el registro alterado del nivel 9. El nombre «La montaña sagrada» expresa el tono del lugar ficticio; no inventar el nombre de un santuario real ni presentar la trama como un episodio documentado.
 
 #### Recorrido por tramos
 
@@ -851,63 +886,442 @@ Agrupar ichu y rocas lejanas, reutilizar materiales, limitar sombras pequeñas y
 10. Consumo y pututu no atraviesan cuerpo o ropa; el cursor solo aparece cuando corresponde a una interfaz.
 11. Esc pausa también diálogos, partículas de evento y animaciones; los botones admiten clic.
 12. El encuentro final tiene encuadre, gestos y subtítulos legibles; el viajero conserva su postura de herido.
-13. La manta final muestra opciones coherentes y deshabilita el nivel 6 mientras no exista.
+13. La manta final muestra opciones coherentes y enlaza con la escena de trabajo del nivel 6 después de guardar.
 14. El sendero continúa visualmente hacia el bosque y permite enlazar el siguiente mapa.
 15. Medir duración, rendimiento y consola en la computadora del proyecto antes de declarar terminada la implementación.
 
 ### NIVEL 6 — Los ojos del puma
 
-**Escenario:** Bosques andinos, rocas y senderos solitarios.
+**Escena de trabajo:** `Assets/Scenes/Campana/Nivel06_OjosPuma.unity`. **Modalidad:** tercera persona 3D. **Duración objetivo:** 7–9 minutos en primera partida. **Objetivo:** atravesar el bosque, evitar o ahuyentar al puma y llegar al círculo de entrega ante el guardián del campamento. El nivel ya tiene una primera implementación; esta sección fija el diseño completo y distingue lo que aún debe probarse o ampliarse.
 
-Mientras atraviesa un bosque, Wayra detecta la presencia de un puma. Primero debe esconderse y evitar provocarlo. Si el animal se aproxima, puede utilizar su huaraca para lanzar piedras y ahuyentarlo. Al terminar, consigue llegar a un campamento donde aprende técnicas básicas de defensa.
+#### Inicio unido al nivel 5
 
-### NIVEL 7 — Territorio rebelde
+Wayra arranca en la salida del tambo donde habló con el viajero herido. La arquitectura, el viajero, la orientación del sendero, el relieve y la luz no pueden saltar de sitio al cambiar de escena. Mantener posición relativa, resistencia, inventario y efecto restante de coca. Una frase del viajero continúa al caminar: «El bosque se cierra al caer la tarde. Si oyes al puma, no corras hacia él». No repetir la conversación anterior ni dar otra ración en el punto de aparición.
 
-**Escenario:** Aldeas y caminos controlados por un grupo armado.
+La cámara parte detrás de Wayra y muestra el camino que se interna entre árboles. A los pocos pasos aparece una señal de piedra baja hacia el campamento. El minimapa debe tener el recorrido completo y dos marcas discretas: Wayra y la llegada. La dirección del marcador coincide con la del personaje, y el norte se identifica sin invertir izquierda y derecha.
 
-Un grupo de guerreros que se opone al dominio incaico ha bloqueado el camino. Wayra debe atravesar la zona utilizando sigilo, escondites y su huaraca para distraer o defenderse de sus perseguidores. Descubre que los guerreros están buscando específicamente a los mensajeros del Inca.
+#### Recorrido por tramos
 
-### NIVEL 8 — El tambo destruido
+**Tramo 1 — Borde del bosque, 0–50 m; 0:00–1:00.** El sendero sale de la montaña entre ichu y árboles dispersos. Dos rocas pequeñas obligan a ajustar el paso, pero no a gastar salto. Se ve una senda lateral corta con una cancha. El jugador aprende que no todas las ramas son colliders: copas y hojas dejan pasar, troncos y piedras tienen volumen sólido. Un control seguro está en la entrada de la sombra del bosque.
 
-**Escenario:** Centro de abastecimiento atacado.
+**Tramo 2 — Huellas y silencio, 50–105 m; 1:00–2:20.** Aparecen huellas de animal en tierra húmeda y un grupo de aves levanta vuelo antes de que se vea al puma. Un registro opcional permite observar las huellas con E; Wayra comenta «Pasó hace poco». El viento baja, se escucha una rama y la música deja espacio al ambiente. Hay agua a la vista junto a una roca estable. Un cartel tallado advierte de un paso estrecho sin tapar el camino ni proyectar letras a través de árboles.
 
-Wayra llega a un tambo parcialmente incendiado. Debe buscar sobrevivientes, conseguir suministros y recuperar un quipu perdido. Un anciano le cuenta que varios mensajes han desaparecido y que alguien está saboteando las comunicaciones imperiales.
+**Tramo 3 — Primera visión, 105–165 m; 2:20–3:40.** En un claro se distingue al puma a distancia. La cámara señala su posición una sola vez, sin arrebatar el control. El animal patrulla una zona delimitada, se detiene a escuchar y olfatea. Tres coberturas reales —matorral, roca grande y curva del terreno— permiten observar su patrón. Wayra puede agacharse, esperar y cruzar por el borde interior. Si el jugador corre cerca, el puma muestra primero alerta visual y rugido, después persecución. No debe pasar de reposo a ataque instantáneo.
 
-### NIVEL 9 — El mensaje falso
+**Tramo 4 — Encuentro o evasión, 165–220 m; 3:40–5:20.** Ruta principal ancha para rodear al puma y ruta corta más expuesta que permite usar la huaraca. F inicia un gesto completo: mano a la cintura, toma de la huaraca, giro con cuerda y lanzamiento de una piedra visible. La roca solo ahuyenta al puma cuando Wayra está a distancia útil, lo tiene delante y no hay una roca entre ambos. Un fallo reproduce caída de la piedra contra suelo o piedra, sin fingir impacto. El puma retrocede, huye por el bosque y deja libre el paso; no queda muerto. También se puede superar el encuentro sin lanzarle nada. Ambas soluciones cuentan como progreso y guardan el estado.
 
-**Escenario:** Camino hacia Andahuaylas y pequeño centro administrativo.
+**Tramo 5 — Carrera hasta el abrigo, 220–285 m; 5:20–6:30.** El camino se estrecha ligeramente entre rocas y raíces bajas. Si el puma siguió a Wayra, el último abrigo permite romper su línea de visión; al salir del territorio del animal cesa la persecución. No colocar otra amenaza idéntica. Una ración de ch’arki y una de coca se ven desde el sendero. Un control se activa al dejar atrás el claro. El campamento se descubre con un pequeño techo de ichu y humo tenue, no con una estructura flotante o un marcador gigantesco.
 
-Wayra encuentra a otro chasqui que transporta un mensaje supuestamente idéntico al suyo. Ambos acuden a un quipucamayoc, quien identifica diferencias sospechosas entre los registros. El protagonista descubre que están circulando órdenes falsificadas y que su misión puede ser mucho más importante de lo que imaginaba.
+**Tramo 6 — Campamento, 285–320 m; 6:30–8:30.** El camino llega a un tambo pequeño con paredes de piedra, entrada abierta y techo a dos aguas cubierto de ichu con flecos. El edificio se asienta en suelo firme; los pies del guardián apoyan en el suelo delante de la entrada. Un círculo dorado completo yace sobre el sendero, despejado de plataforma, hierba alta y piedras. Wayra se detiene dentro del círculo, frente al guardián, antes de iniciar el diálogo. No basta pasar a toda velocidad por la marca.
 
-### NIVEL 10 — La persecución
+#### Puma: comportamiento, peligro y fracaso
 
-**Escenario:** Desfiladeros, cavernas y caminos nocturnos.
+Estados previstos: patrulla → sospecha → alerta → persecución → salto o retirada. Cada transición tiene una señal perceptible. El puma mantiene patas sobre el terreno, evita rocas, no atraviesa árboles y no llega al campamento. El salto de ataque solo se permite a distancia y con línea libre; un fallo se recupera sin teletransportes visibles. No convertir la huaraca en un arma automática de proyectiles infinitos: hay un breve tiempo de preparación y otro de recuperación, con piedras del suelo disponibles sin microgestión de munición en este nivel.
 
-Un grupo de guerreros intercepta a Wayra para arrebatarle el mensaje. El jugador debe escapar utilizando velocidad, saltos, escondites y su huaraca. Durante la persecución pierde parte de sus provisiones y descubre que sus enemigos conocen de antemano las rutas de los chasquis.
+Si alcanza a Wayra, la cámara muestra una caída breve sin gore y abre la manta de reintento. Volver al último control seguro, restablecer velocidad, cámara y postura; conservar resistencia e inventario guardados sin duplicar provisiones. El encuentro se reinicia con el puma a distancia inicial, nunca encima del jugador. Si Wayra lo evitó, no reaparece al llegar al final.
 
-### NIVEL 11 — El último camino
+#### Resistencia, recursos y controles
 
-**Escenario:** Montañas, tormentas y caminos cercanos a Vilcashuamán.
+Conservar la misma barra, consumo y chuspa de los niveles 3–5: caminar no gasta; correr y saltar sí. Cancha +20, ch’arki +45, agua +30; coca +10 y reduce temporalmente el gasto al correr. Repartir seis provisiones visibles desde el camino: cancha cerca del primer desvío, agua antes del claro, coca después del primer control, ch’arki tras el encuentro, agua en un abrigo y una cancha antes del campamento. Ningún recurso está dentro de un árbol, sobre una roca inalcanzable o bajo el suelo. E recoge; mantener E abre la chuspa. Consumir usa bolso → mano → boca → bolso sin atravesar pecho ni mostrar cursor en juego.
 
-Wayra debe superar la travesía más peligrosa: lluvias, derrumbes, senderos estrechos y un tramo destruido del Qhapaq Ñan. Con sus últimas provisiones consigue alcanzar un mirador desde el cual observa humo elevándose sobre la ciudad de destino.
+Tres controles: entrada del bosque, antes del territorio del puma y claro seguro posterior. Cada uno se activa sobre suelo ancho. No recuperar resistencia gratuitamente al entrar al control, esperar o esconderse. Si Wayra llega con la barra vacía puede caminar y completar la ruta de evasión. Guardar por separado encuentro resuelto, provisiones recogidas y escena terminada.
+
+#### Encuentro final y enlace con el nivel 7
+
+Subtítulos propuestos para el guardián, con gestos de cabeza y mano, sin balanceo repetitivo de brazos:
+
+1. **Guardián:** «Escuché al puma. Pensé que el paso seguiría cerrado».
+2. **Wayra:** «Busco al corredor que desapareció en la montaña. Llevo un aviso que debe seguir».
+3. **Guardián:** «Vi hombres preguntar por los mensajeros. Pasaron hacia el camino de la niebla».
+4. **Wayra:** «¿Hay otra posta después del bosque?».
+5. **Guardián:** «Sí. Sigue los mojones de piedra; si no responde al pututu, ten cuidado».
+
+Wayra mira el sendero de salida. La manta bordada «HUELLAS EN EL BOSQUE» resume la pista y ofrece Repetir, Menú y Siguiente con iconos y clic funcional. El botón Siguiente se habilita cuando exista el nivel 7. La escena siguiente comienza en el mismo círculo y con el guardián en la misma posición; al cargar no repetir la conversación. Mantener inventario, resistencia y orientación. El camino continúa más allá del edificio y deja ver la primera niebla.
+
+#### Arte, sonido, cámara y rendimiento
+
+Bosque de densidad variable, troncos sólidos, hojas que proyectan sombras moderadas, sotobosque y piedras parcialmente enterradas. El camino debe ser legible incluso con árboles cercanos; colocar letreros al borde, fuera de copas. Las ramas se mueven con ráfagas suaves y no generan colliders individuales. La capa y el cabello responden al movimiento sin atravesar el cuerpo ni quedar rígidos en reposo.
+
+Audio por capas: aves y viento al inicio, ramas y rugido espacial cerca del puma, pasos en tierra/piedra, golpe de piedra de la huaraca y pututu lejano en la salida. Durante la amenaza la música se reduce para oír la dirección del puma; en el diálogo y la manta queda baja. Cámara de seguimiento estable, anticolisión con troncos y rocas, sin temblor del escenario ni giros bruscos. Agrupar vegetación lejana y limitar sombras de hojas pequeñas para sostener rendimiento.
+
+#### Comprobaciones antes de aprobar el nivel
+
+1. El inicio coincide con el final del 5 y conserva inventario, resistencia, orientación y camino.
+2. El puma tiene aviso antes del ataque, no atraviesa geometría y admite evasión o huaraca.
+3. Lanzamiento con mano, cuerda y piedra visibles; un fallo y un acierto producen resultados distintos.
+4. Los seis alimentos son alcanzables y se guardan sin duplicarse al morir.
+5. Controles y reaparición colocan a Wayra en suelo firme y lejos del puma.
+6. Rocas, troncos y tambo tienen colisiones; copas y hojas no atrapan al jugador.
+7. El techo parece ichu, el guardián apoya los pies y el círculo está entero en el camino.
+8. El minimapa muestra posición y destino correctos, sin inversión de dirección.
+9. Diálogo, manta, pausa y ratón funcionan con clic; no hay texto detrás de rocas.
+10. El enlace 6 → 7 conserva la escena compartida y no repite acciones.
+11. Probar varios minutos de juego real, FPS, consola y una partida desde el final del 5 antes de llamarlo terminado.
+
+#### Organización de escena y eventos pendientes
+
+Separar en la jerarquía «Enlace con montaña», «Terreno y sendero», «Bosque», «Rocas y colliders», «Puma», «Provisiones», «Controles» y «Campamento final». El puma debe tener una única zona de patrulla y una única referencia al jugador. Evitar que un control antiguo del nivel 5 vuelva a activarse al cargar la escena copiada. Los materiales de roca, ichu, madera y piedra se comparten donde corresponde; las mallas de hojas lejanas pueden agruparse para evitar miles de objetos individuales.
+
+Orden de eventos para implementar y depurar: 1) enlazar el final del 5; 2) mover y orientar al jugador; 3) activar pistas ambientales; 4) iniciar patrulla del puma; 5) registrar evasión o ahuyentamiento; 6) desbloquear campamento; 7) exigir quietud en círculo; 8) mostrar diálogo; 9) guardar finalización y abrir manta. Cada evento debe comprobar su propio estado para no repetirse al morir, pausar o volver de otro nivel. Si el puma se desactiva después de la huida, también se apagan sus sonidos y marcas de alerta.
+
+En el encuentro, la cámara de Wayra puede limitar momentáneamente el giro vertical para no perder al animal al apuntar, pero el ratón conserva control horizontal. Una indicación breve enseña F solo después de que Wayra vea la huaraca en la cintura; no llenar toda la pantalla de tutoriales desde el inicio. El disparo no puede salir mientras se consume comida o suena el pututu. Al cancelar cualquiera de esas animaciones, manos y objetos regresan a su posición real.
+
+El guardián tiene rutina de espera simple: mira el sendero, camina un par de pasos cerca de la entrada y se detiene al acercarse Wayra. No debe quedarse inmóvil dentro de una roca ni caminar fuera del campamento. El círculo está en la parte del camino más próxima a él, pero sin superponerse a cimientos. La finalización requiere que Wayra esté en tierra firme, dentro del anillo, haya superado al puma y permanezca quieto un instante; luego empieza un plano de conversación. La salida hacia el nivel 7 sigue visible detrás del guardián.
+
+### NIVEL 7 — La senda de la neblina
+
+**Lugar y duración:** salida exacta del campamento del nivel 6, bosque nuboso y ladera húmeda; 7–9 minutos la primera vez. **Objetivo:** llevar el aviso a una posta en el borde del bosque y averiguar por qué dejaron de contestar los pututus. La niebla es una amenaza de orientación, no una pantalla opaca aleatoria.
+
+#### Continuidad y recorrido
+
+Wayra aparece en el mismo círculo del final del nivel 6. El guardián conserva su posición frente al tambo y termina su conversación: «Sigue las marcas de piedra. Si el viento trae niebla, escucha el agua». No se repite el puma ni se reinician resistencia, comida o quipu. El camino visible detrás del campamento continúa sin un corte geométrico; el bosque, la pendiente y la luz coinciden a ambos lados de la transición.
+
+1. **0:00–1:30, últimas luces.** Caminar y mirar una bifurcación: el sendero real conserva mojones bajos de piedra, huellas y un pequeño cauce. El ramal falso termina en una zona segura con un registro opcional, no en una muerte injusta. Un árbol caído exige agacharse o rodearlo por un paso estrecho; no repetir un arco artificial.
+2. **1:30–3:30, niebla en oleadas.** Tres bancos móviles disminuyen la vista gradualmente. El jugador elige entre avanzar despacio siguiendo mojones, subir una roca para orientarse cuando aclara o esperar en un abrigo. Un sonido de agua y la dirección del viento ayudan; el minimapa muestra el terreno conocido y la posición, sin dibujar automáticamente el camino correcto dentro de la niebla. Cruzar un lodazal reduce la velocidad brevemente y deja pisadas visibles.
+3. **3:30–5:30, amenaza humana.** Dos hombres armados patrullan una senda secundaria en busca de mensajeros. Wayra observa sus trayectorias desde cobertura, puede cruzar cuando miran a otro lado o lanzar una piedra con la huaraca contra una pared para distraerlos. La piedra no los elimina. Si lo ven, hay una persecución corta hasta una zona de maleza: esconderse o alcanzar un control seguro rompe la búsqueda. Un aviso visual y sonoro precede a la detección.
+4. **5:30–7:00, la posta muda.** Un poste de señal caído y rastros de un fogón apagado llevan a la posta. Encontrar la cuerda cortada del pututu y un recipiente de agua confirma una interrupción reciente. Wayra debe enderezar el poste con una interacción breve, tocar su pututu y esperar respuesta. Llega una señal débil desde el paso de roca del nivel 8.
+
+**Recursos y controles.** Dos canchas, agua y coca repartidas después de las primeras amenazas; nada junto al inicio. Controles tras la bifurcación, antes de las patrullas y en la posta. Caminar siempre permite continuar con resistencia mínima. La niebla no causa daño; las caídas laterales regresan al último control. Al reintentar, los patrulleros vuelven a su recorrido inicial y los objetos consumidos siguen consumidos.
+
+**Presentación.** Hojas y ramas responden a ráfagas; gotas discretas se acumulan en roca y tela. La cámara se acerca levemente al entrar en niebla pero no tiembla ni atraviesa árboles. Sonido de agua, viento filtrado y pututus lejanos sustituye parte de la música. Subtítulos con fondo suficiente para leerse. La señal de respuesta hace que Wayra mire la cresta y el camino siga físicamente hacia allí.
+
+**Cierre y enlace.** La manta final dice «UNA RESPUESTA ENTRE LA NIEBLA». Al pulsar Siguiente se entra al nivel 8 en la misma posta, con Wayra mirando la salida rocosa y el sonido del pututu aún apagándose. Verificar orientación, refugio y patrullas en partida real; ningún enemigo debe aparecer dentro de una roca o detrás del jugador al cargar.
+
+#### Escena, señales y enemigos
+
+El bosque se vuelve más húmedo que el del nivel 6: musgo en piedras, helechos bajos, raíces, troncos de distintos tamaños y siluetas que desaparecen con la niebla. La niebla se mueve por zonas y deja siempre visible el siguiente mojón a distancia de caminar; no se limita a aumentar una densidad global hasta ocultarlo todo. Un pájaro que calla y dos pasos sobre grava anuncian a los patrulleros antes de mostrarlos. La iluminación pasa de tarde clara a luz difusa, sin cambiar de hora bruscamente en medio del mismo sendero.
+
+Cada patrullero tiene una ruta corta con posiciones de espera, campo de visión visible mediante postura y voz, y tiempo para investigar un sonido. No saben siempre dónde está Wayra. Si lo pierden, revisan el último lugar visto y regresan gradualmente a patrulla. Un arbusto solo sirve de cobertura cuando oculta de verdad el cuerpo; no permitir esconderse en un tronco delgado mientras el enemigo mira de frente. El ruido de correr sobre piedra alerta más que caminar o agacharse. Los enemigos no persiguen fuera de su sector hasta el campamento del nivel 6.
+
+La huaraca puede arrojar una piedra a una superficie para crear sonido; el jugador ve la trayectoria y oye el golpe desde el lugar correcto. Si la lanza contra un patrullero, este se cubre y busca origen; no cae como si la piedra fuera un proyectil mortal. En la primera zona de sigilo aparece un texto breve en manta pequeña: «Camina detrás de las rocas. La niebla oculta la vista, no el sonido». Desaparece tras la práctica y no reaparece cada vez.
+
+#### Interacciones y narrativa en pantalla
+
+La bifurcación ofrece una decisión sencilla: seguir los mojones o investigar el ramal sin marcas. En este último hay una chuspa vacía de otro mensajero y un comentario de Wayra, no una pista esencial escondida. La posta muda tiene tres elementos legibles: fogón frío, poste de señal caído y soporte vacío del pututu. Al enderezar el poste se reproduce una animación con ambas manos y apoyo de piernas; la cuerda se tensa, no atraviesa los dedos. Wayra extrae su pututu de la cintura, toca y vuelve a guardarlo al terminar el sonido. La respuesta lejana identifica la dirección del siguiente nivel mediante audio y encuadre, sin una flecha azul gigante.
+
+La frase final de Wayra puede ser: «Alguien sigue en el paso. Debo llegar antes de que oscurezca». El texto de la manta comunica que respondió una posta, pero no confirma que sea segura. El jugador mantiene el quipu y el recado; no hay otra entrega obligatoria.
+
+#### UI, rendimiento y pruebas específicas
+
+El minimapa conserva la ruta dibujada y la posición de Wayra, pero la niebla oculta solo los ramales aún no vistos. El aviso de sospecha enemiga se muestra cerca de la silueta, no encima de los subtítulos. Esc pausa movimiento de enemigos, niebla, audio relevante e interacción; al volver no reanudar con un patrullero instantáneamente encima. Priorizar niebla por sectores, vegetación con instancias y sombras principales; las hojas lejanas no necesitan collider ni sombra individual.
+
+Comprobar en la escena: 1) la salida coincide con el final del 6; 2) los mojones siguen siendo visibles con niebla máxima; 3) las dos rutas se pueden recorrer; 4) los guardias reaccionan a vista y sonido con tiempos comprensibles; 5) se puede completar sin herir a nadie; 6) el poste permanece reparado tras reintentar; 7) la señal y su respuesta no se solapan con música fuerte; 8) no hay agua, raíces, rocas ni personajes flotando; 9) la manta y el enlace al 8 guardan inventario y progreso.
+
+#### Guion jugable y rutas de orientación
+
+La primera bifurcación se presenta desde un alto natural: a la derecha se distinguen tres mojones, a la izquierda una marca de tela antigua que termina cerca de un tronco caído. Wayra puede inspeccionar la tela y comentar que no corresponde al turno actual. Si va por el ramal equivocado, llega a un pequeño mirador que muestra de nuevo el sendero correcto; no se fuerza un retorno largo a ciegas. Las señales importantes deben poder reconocerse sin leer un texto diminuto. El jugador aprende a usar terreno, luz y sonido para orientarse antes de que llegue el banco de niebla más espeso.
+
+En la segunda zona, el sonido del agua se escucha ligeramente a un lado. Seguirlo conduce a un arroyo estrecho junto al camino. La orilla tiene suelo húmedo y piedra; el agua corre dentro del cauce, desaparece en una curva y nunca queda suspendida. Al cruzar, un mojón del otro lado confirma la ruta. Quien prefiera no seguir el sonido puede esperar a que la niebla se retire y ver el mismo mojón desde la roca alta. Ambos métodos llevan al mismo control.
+
+La patrulla ocupa una explanada con dos rocas grandes y arbustos de cobertura. Se ve a un hombre caminar, detenerse y llamar al segundo antes de que Wayra llegue a su campo de visión. La distracción con huaraca tiene efecto limitado a esa zona; si una piedra golpea lejos, solo el guardia cercano investiga. Al detectar a Wayra, aparece una señal de alerta sobre el guardia durante un segundo y una frase audible. La persecución termina si alcanza el matorral seguro o el siguiente control; no continúan siguiéndolo hasta el nivel 8.
+
+#### Ritmo, guardado y entrega
+
+El nivel alterna calma, duda, tensión y una última pausa al reparar la señal. No poner las dos raciones principales junto al enemigo: una está antes de la zona de sigilo y otra después. El punto de control previo a los patrulleros permite ensayar otra ruta sin repetir toda la niebla. Al reaparecer, la niebla vuelve a una fase legible y los guardias parten de posiciones iniciales. Si el poste ya se levantó, permanece vertical y el pututu no necesita tocarse de nuevo. Si la señal aún no se tocó, el mensaje «La cuerda está lista» lo recuerda.
+
+La reparación final usa un espacio de trabajo despejado. Wayra deja la chuspa a un lado, apoya el poste con hombro y manos, fija la cuerda y recoge la bolsa. Un plano corto enseña la tensión sin bloquear el control durante demasiado tiempo. El guardado de misión ocurre al terminar la cuerda; la manta aparece solo tras la respuesta al pututu. Si el sonido no se oye por configuración de volumen, el subtítulo «Una posta responde desde el paso de roca» comunica igualmente el resultado.
+
+El mapa de este nivel puede tomar la misma forma alargada del sendero del 6, pero debe dibujar su propia bifurcación y niebla. Su terreno no reutiliza literalmente el mismo bosque colocado con otra textura. Los letreros se revisan desde la cámara normal del jugador; cualquier texto tallado debe caber dentro de la tabla y quedar oculto por objetos sólidos. La meta visual al fondo es una cresta rocosa, que anticipa el nivel siguiente.
+
+**Organización prevista en Unity:** escena `Assets/Scenes/Campana/Nivel07_SendaNeblina.unity` y recursos propios en `Assets/Niveles/SendaNeblina/`. Agrupar enlace compartido con el 6, senderos y bifurcación, niebla por sectores, patrullas, poste, provisiones, controles, audio e interfaz. Guardar estados de poste reparado, señal tocada y patrullas superadas en claves distintas. No añadir un nuevo controlador de movimiento si el existente puede conservar cámara, salto y agacharse.
+
+### NIVEL 8 — El filo de los riscos
+
+**Lugar y duración:** salida de la posta muda, riscos de la vertiente andina y tambo dañado en una terraza; 8–10 minutos. **Objetivo:** atravesar el paso, auxiliar a los supervivientes y recuperar el registro de entregas que señala un desvío hacia la puna.
+
+#### Continuidad y pruebas de habilidad
+
+La posta, el poste levantado y el primer tramo de niebla se comparten con el final del nivel 7. No hay teletransporte visible. La cámara abre el plano al llegar al primer mirador para enseñar la cornisa, dos refugios y el tambo al otro lado. El peligro está en el borde real, no en barreras transparentes dentro del camino.
+
+1. **Cornisa exterior.** Un sendero de piedra de ancho variable alterna tramos tranquilos y tres apoyos que requieren salto medido. Antes de cada salto se ve el lugar de aterrizaje. Una ruta interior más lenta permite rodear el segundo apoyo y recoger agua; la ruta exterior ofrece un registro opcional. No exigir precisión de un píxel ni carrera obligatoria.
+2. **Desprendimiento anunciado.** Un golpe seco, grava que rueda y polvo local avisan de un desprendimiento durante al menos tres segundos. El jugador decide retroceder al abrigo, agacharse detrás de un muro bajo o correr hasta la curva. Las rocas caen una vez, con colisión y trayectoria controlada. El paso queda transitable después del evento. Una caída devuelve al control previo, sin repetir toda la montaña.
+3. **Puerta de piedra del paso.** Un bloque desplazado impide el camino habitual. Wayra usa una palanca de madera encontrada cerca para mover un bloque pequeño mediante interacción de varias fases: apoyar, empujar con el cuerpo y soltar. No levantar un peso absurdo ni usar maquinaria moderna. La alternativa es un paso estrecho que exige agacharse y deja la chuspa a salvo.
+4. **Tambo dañado.** El edificio tiene muros parciales de piedra y techo de ichu roto, asentado en terreno plano. Hay dos supervivientes: uno pide agua y el otro señala un registro de relevos bajo unas piedras. Entregar agua es una decisión de recursos con solución alternativa: una vasija cercana puede llenarse en una acequia segura. El registro revela que mensajes destinados al oeste fueron desviados hacia un tambo alto. Wayra conserva el quipu auténtico.
+
+**Amenaza y recursos.** Dos vigías buscan el registro al otro lado de la terraza. Se puede evitar su línea de visión, distraerlos o escapar por un sendero secundario. No convertirlos en enemigos a matar. Colocar cancha antes de la cornisa, agua antes del tambo, ch’arki tras el desprendimiento y coca en el refugio. Controles en el mirador, antes del derrumbe y junto a los supervivientes. Cada interacción de palanca y rescate guarda su estado; al reintentar no reaparecen provisiones gastadas.
+
+**Final.** Un superviviente explica: «El registro iba hacia el tambo de arriba. Alguien cambió las señales». Wayra mira un camino que asciende a una meseta abierta. La manta «EL REGISTRO DESVIADO» da paso al nivel 9 desde esa misma terraza, con la puerta de piedra ya abierta y los personajes en la misma posición.
+
+#### Diseño del riesgo y rutas
+
+El risco principal se ve desde el mirador: el jugador entiende por dónde avanzará y dónde están los refugios. Usar bordes de roca irregulares y una pared interior continua para orientar. La ruta principal tiene tres saltos de dificultad creciente: bajo, medio y un último salto con apoyo ancho. El mayor no debe superar el alcance ya establecido para Wayra. La ruta lenta interior evita uno de los saltos y permite observar un nicho de abastecimiento. Si el jugador cae, reaparece antes de la secuencia y puede elegir otra ruta. No colocar piedras flotantes que parezcan plataformas si no lo son.
+
+El desprendimiento separa visualmente piedra firme, piedra suelta y refugio mediante forma y sonido. Al activarse, la cámara muestra por un instante el origen del ruido sin quitar el control. La física real se limita a unos pocos fragmentos; el resto puede ser animación de malla y polvo local. Las piezas que quedan en el sendero se convierten en obstáculos con collider coherente. La palanca posterior requiere tener ambas manos libres: Wayra se inclina, inserta la madera bajo una roca pequeña, empuja dos veces y la suelta. Una barra de progreso no reemplaza los gestos; se cancela con seguridad si se interrumpe.
+
+En el tambo, las zonas quemadas se representan con hollín antiguo, ichu roto y vigas caídas, sin incendio activo que contradiga la presencia de supervivientes. El registro está bajo piedras ligeras al lado del patio, jamás dentro de una pared. El primer superviviente no se levanta si estaba herido. El segundo usa ropa distinta al protagonista. Una pequeña zona de conversación evita que Wayra quede encima de ellos. El jugador puede entregar agua, preguntar por los hechos y recoger el registro en cualquier orden razonable.
+
+#### Diálogo, recompensas y equilibrio
+
+Propuesta de diálogo: **Superviviente:** «Oímos el pututu, pero nadie llegó por el camino». **Wayra:** «Respondí desde el bosque. ¿Quién cambió la señal?». **Superviviente:** «No vi rostros. El registro de entregas está bajo esa piedra; iban hacia el tambo alto». La información identifica una ruta, no declara culpable a una facción. Ayudar con agua desbloquea una explicación adicional sobre cuándo se dañó el puesto, pero el registro principal siempre se puede encontrar.
+
+Los vigías aparecen al fondo después de la inspección, con llegada anticipada por voces. Si Wayra sigue explorando puede ocultarse tras muros; si sale de inmediato puede evitar el contacto. La huaraca sirve para distraer y escapar. La comida disponible permite reponer parte de la resistencia usada en saltos, pero el recorrido es posible caminando y con salto básico. Registrar el estado de la palanca, las provisiones, el agua entregada y el registro recogido por separado.
+
+#### Cámara, sonido y pruebas específicas
+
+La cámara muestra el apoyo siguiente antes del salto y se acerca solo en el corredor estrecho. No situar la cámara al otro lado de la pared ni dejar que la cornisa corte el cuerpo de Wayra. Viento más fuerte que en el bosque, pasos de piedra seca, grava del desprendimiento y ambiente más silencioso dentro del tambo. El minimapa dibuja los dos caminos y la posición en el risco, sin mostrar rutas que no conectan. Evitar sombras de miles de piedras pequeñas y colisiones de cada fibra de ichu.
+
+Comprobar: 1) enlace físico con la posta del 7; 2) rutas principal e interior completables con resistencia baja; 3) aviso y refugio antes del derrumbe; 4) fragmentos asentados y paso final abierto; 5) palanca y manos sin atravesar roca; 6) supervivientes y tambo apoyados en el suelo; 7) agua entregada y registro persistentes; 8) vigías con salida evitable; 9) controles fuera de precipicios; 10) entrada al 9 en la misma terraza.
+
+#### Plan del recorrido y actuación
+
+En el mirador inicial, una vista lateral muestra el camino estrecho, la ruta interior y el tambo dañado en una terraza elevada. El jugador puede explorar unos pasos antes del primer riesgo. Una cuerda vieja sobre un mojón marca el camino usado por los chasquis; no cuelga como un puente improvisado sobre un vacío que nadie puede cruzar. La senda interior está protegida por roca y vegetación baja. En la principal, el apoyo de cada salto tiene un borde claro, superficie plana y espacio para frenar. Los saltos se ensayan de menor a mayor longitud y el tercero no exige una carrera perfecta.
+
+El desprendimiento empieza cuando Wayra se acerca a la zona central desde cualquiera de las rutas. Las piedras caen en una franja que se ve desde los refugios; las rocas grandes del fondo no saltan de sitio ni atraviesan el sendero. El estado «antes», «durante» y «después» queda guardado de modo que un reintento no duplique fragmentos. Si Wayra vuelve por el camino anterior, los obstáculos que quedaron mantienen collider. La huaraca no puede detener el derrumbe; se usa después para distraer a un vigía, manteniendo funciones coherentes.
+
+La palanca constituye una pausa de habilidad física, no un minijuego de pulsar E muchas veces. Una marca en la roca indica dónde insertarla; Wayra levanta el bloque pequeño en dos fases y lo deja apoyado a un lado. La cámara permite cancelar y reubicar al personaje si un enemigo se acerca. Al abrir, se ve el tambo y se oye una voz. Este punto activa control y evita repetir todos los saltos al fallar en el patio.
+
+Los supervivientes tienen una pequeña escena: uno limpia hollín de un recipiente y otro permanece sentado, sujetando el brazo lastimado. Wayra pregunta por el relevista desaparecido. Responden que vieron pasar a alguien con una chuspa similar, pero no pueden identificarlo. Esa incertidumbre conserva el misterio y evita declarar una muerte sin pruebas. El registro de entregas se guarda junto al quipu de misión, en una sección diferente de inventario; si el jugador lo inspecciona se ve un sello de turno, pero necesita la comparación del nivel 9 para interpretarlo.
+
+La transición final muestra al superviviente señalando la subida a la puna. La cámara vuelve detrás de Wayra y el camino sigue unos metros más allá de la terraza. Al cargar el nivel 9, el tambo dañado permanece atrás con el mismo grado de daño y los personajes en posiciones equivalentes. No reemplazarlo por un edificio intacto ni hacer reaparecer el derrumbe.
+
+**Organización prevista en Unity:** escena `Assets/Scenes/Campana/Nivel08_FiloRiscos.unity` y recursos en `Assets/Niveles/FiloRiscos/`. Separar malla de suelo transitable, colisiones de roca, controlador de desprendimiento, palanca, supervivientes, vigías y registro. El derrumbe necesita una versión de escenario anterior y posterior, sin regenerar mallas y colliders cada fotograma. Compartir la terraza final con el inicio del 9 para que no se desplace al cambiar de nivel.
+
+### NIVEL 9 — El tambo de la puna
+
+**Lugar y duración:** meseta alta de puna, pastizales de ichu, cielo amplio y tambo de piedra; 9–11 minutos. **Objetivo:** sobrevivir al trayecto de altura, comparar dos registros con una especialista en quipus y decidir cuál llevar a la costa. La puna tiene frío y viento; no habrá enemigos de aparición repentina en cada curva.
+
+#### Continuidad, clima y decisiones
+
+El inicio reproduce la terraza final del nivel 8 y el sendero sube hacia una meseta. Una transición de pasos y amanecer representa horas de viaje sin mover a Wayra mágicamente a otro edificio. Se ve cómo cambia la vegetación: menos árboles, ichu bajo, roca, lagunas pequeñas y aire frío. No introducir nieve tropical de postal en toda la escena.
+
+**Sistema de abrigo legible.** Por primera vez el frío tiene una barra corta de exposición separada de la resistencia. Sube solo en zonas marcadas por viento y baja al abrigarse detrás de rocas o dentro del tambo. Si se llena, Wayra camina más lento hasta entrar en abrigo; no muere automáticamente por esperar. La coca reduce el desgaste de resistencia, pero no sustituye el abrigo. Un poncho seco que entrega una pastora prolonga el tiempo seguro en la intemperie. Se muestra una explicación breve antes del primer tramo frío.
+
+1. **0:00–2:00, primeras ráfagas.** La pastora advierte del tiempo y ofrece el poncho tras ayudar a reunir una cuerda suelta de su carga. La acción usa acercarse, recoger y devolver; recompensa clara y animación de tela visible. Si Wayra no ayuda, hay más abrigos en el camino y puede seguir.
+2. **2:00–4:00, meseta expuesta.** Elegir entre una ruta corta con viento lateral y una ruta larga al resguardo de rocas. Las ráfagas mueven ichu, cabello y capa antes de afectar velocidad; no desplazan al jugador hacia un precipicio sin aviso. Una pequeña manada de camélidos cruza a distancia y ayuda a que la zona se sienta habitada, sin bloquear el sendero.
+3. **4:00–6:30, señales contradictorias.** Dos postes indican órdenes distintas. Wayra recoge una tablilla de turno y escucha el recado oral de un chasqui cansado. El jugador compara procedencia y destino; la elección sirve para orientar la búsqueda, pero una respuesta equivocada conduce a una breve corrección en el tambo, no a un final falso.
+4. **6:30–9:00, quipucamayoc.** Dentro del tambo, una especialista compara el quipu de Wayra, el registro rescatado y una copia reciente. La interacción es observar tres grupos de nudos, escuchar la explicación y seleccionar la discrepancia indicada. No afirmar que el jugador puede leer quipus históricos solo por contar colores: el significado exacto de estos registros es una convención ficticia explicada por la especialista. Ella concluye que se intentó redirigir el aviso hacia una posta costera controlada por otro encargado.
+
+**Recursos y ritmo.** Agua y cancha antes del tramo expuesto, ch’arki en un abrigo intermedio, coca junto a la subida final. Controles al recibir el poncho, al salir de la meseta y dentro del tambo. Un fogón permite bajar exposición al frío, sin regalar resistencia. Pasos sobre tierra seca, piedra y ichu distintos; respiración y viento moderados, música contenida durante la comparación.
+
+**Final.** La especialista marca una ruta de la vertiente occidental y devuelve a Wayra el quipu auténtico. «No confíes en el sello de la próxima posta; busca a la encargada del depósito del valle». La manta «DOS REGISTROS, UNA VERDAD» enlaza con el nivel 10 desde la puerta del mismo tambo. Un relevo narrado explica que el siguiente mapa representa otro tramo de descenso, mientras Wayra permanece a la vista durante el cambio.
+
+#### Frío, abrigo y lectura del paisaje
+
+La exposición comienza en cero al salir del abrigo inicial y solo aumenta cuando una zona de viento señalada alcanza a Wayra. La barra muestra «Frío» y un icono sencillo; el borde se aclara al acercarse a un refugio. Tras una roca o dentro del tambo disminuye de modo gradual. No recuperar resistencia por estar al abrigo: el sistema informa de protección térmica, no de energía gratuita. El poncho adicional se coloca sobre la ropa existente y responde al viento sin atravesar la capa del personaje; si técnicamente genera cruces, simplificarlo a una manta corta sobre hombros con animación segura.
+
+Los dos caminos de la meseta se ven desde una roca de orientación. El atajo expuesto ahorra tiempo pero requiere detenerse en un abrigo intermedio; la ruta protegida permite avanzar lentamente sin agotamiento de frío. Pequeñas lagunas reflejan el cielo y están hundidas en terreno; no forman paredes azules. Las manadas se mueven al fondo y no pisan la senda. La luz de altura se vuelve más fría, pero la visibilidad permite localizar piedras, alimentos y señalización.
+
+La especialista explica por qué las marcas importan, sin enseñar al jugador un alfabeto inventado del quipu. En vez de «leer nudos» directamente, Wayra presenta los tres objetos y escucha la comparación: un registro afirma que la carga siguió al oeste, otro que volvió a la posta anterior y el quipu auténtico conserva el destino oral. El jugador identifica cuál declaración contradice las otras. Puede pedir una pista a la especialista tras un intento. La resolución siempre termina en una conclusión concreta y audible; no depende de acertar una adivinanza arbitraria.
+
+#### Actuación, audio y guardado
+
+La pastora tiene su propia silueta y ropa de trabajo; no reutilizar un chasqui con capa como «campesino». Al devolverle la cuerda, el gesto muestra entrega de mano a mano. En el tambo, Wayra coloca el quipu sobre una manta, la especialista separa los cordeles con ambas manos y señala la discrepancia. La cámara alterna plano general y primer plano sin ocultar subtítulos ni quipu. Música baja, viento detrás de paredes amortiguado, fogón discreto, respiración que solo se oye en la meseta.
+
+Guardar exposición al frío solo al activar un control o salir de una zona; al reintentar aparece con un valor seguro, sin restaurar comida. El poncho obtenido persiste al pasar al 10, con opción de llevarlo visualmente hasta el descenso cálido. El quipu auténtico nunca se consume ni se reemplaza por la copia. La copia queda identificada como evidencia, no como nuevo mensaje principal.
+
+Comprobar: 1) terraza 8 y subida 9 coinciden; 2) ambas rutas son transitables con poco alimento; 3) el frío se anticipa, admite refugio y no mata sin salida; 4) el poncho no atraviesa cuerpo ni capa; 5) comida y agua están accesibles; 6) la comparación tiene pista y cierre claros; 7) el quipu verdadero sigue en posesión de Wayra; 8) el tambo no flota y su techo parece ichu; 9) el enlace 9 → 10 conserva inventario, postura y hora narrativa.
+
+#### Progresión detallada de la altura
+
+La subida inicial parte de la terraza ya conocida, con huellas y un hilo de agua que sale de una grieta; después el terreno se abre en pastizales. Dos curvas grandes permiten ver cómo el tambo anterior se aleja. Antes de entrar al frío aparece un abrigo de roca y la pastora con su carga. Wayra puede ayudarla mientras aprende a localizar refugios. El poncho no es un premio mágico: el diálogo explica que es una capa adicional de tejido para cortar el viento. Si el jugador se marcha sin él, la ruta larga protegida sigue disponible, pero los trayectos expuestos se vuelven menos convenientes.
+
+La barra de frío se llena con un ritmo predecible y un icono de viento indica exposición. A un tercio, Wayra se frota los brazos al detenerse; a dos tercios, la respiración se oye más y disminuye ligeramente la aceleración. El indicador no tapa la barra de resistencia. Al llegar a refugio, se muestra «A cubierto» y baja la exposición. La cámara no coloca el borde de un risco detrás de un icono. En esta primera versión el frío no mata; si se decidiera añadir daño después, habría que diseñar curación y avisos específicos antes de implementarlo.
+
+La mitad de la meseta contiene una zona de decisión visible: el atajo asciende entre piedras y sufre ráfagas, mientras la ruta larga bordea una laguna y pasa por dos refugios. El minimapa enseña ambas ramas desde el punto de observación. Coca y agua se colocan en lugares plausibles, no flotando en la orilla. La laguna se hunde en una depresión, tiene límite físico y no obliga a Wayra a entrar en agua helada. La manada al fondo cruza cuando el jugador se aproxima a una zona amplia, con animación sencilla y sin formar una barrera de animales.
+
+El tambo de la puna se ve a distancia como un volumen bajo de piedra con cubierta gruesa de ichu; alrededor hay un pequeño muro de resguardo y un fogón. La especialista espera dentro con un ayudante, no sola en medio de una tormenta. La mesa de comparación es una manta sobre piedra baja, con sitio para Wayra, los tres registros y los personajes. El plano permite verlos sin superposición. Tras acertar o pedir pista, la especialista devuelve físicamente el quipu verdadero a las manos de Wayra y le señala la salida oeste.
+
+#### Interfaz y persistencia de la investigación
+
+El inventario distingue «Quipu de misión», «Registro de entregas» y «Copia sospechosa». La copia solo se conserva como evidencia si se recogió; el diálogo principal funciona aunque un indicio opcional falte. Los textos del puzle se muestran en una manta legible, sin simular traducción literal de nudos. El jugador puede cerrar y volver a abrir la inspección sin reiniciar el nivel. Esc libera el puntero y abre pausa en vez de activar el giro de cámara. Guardar la comparación resuelta antes de iniciar la manta final, para que Continuar no obligue a repetirla.
+
+Al salir del tambo, un mensajero toma una ruta distinta en segundo plano. Su presencia recuerda que la red opera por relevos y que Wayra no recorre todo el imperio solo. Una frase subtitulada indica que pasarán días antes de llegar a los caminos de la costa. El nivel 10 reproduce esta puerta y primer descenso, y el paso de tiempo se comunica después, durante el recorrido, sin una pantalla que cambie por completo el paisaje de forma instantánea.
+
+**Organización prevista en Unity:** escena `Assets/Scenes/Campana/Nivel09_TamboPuna.unity` y recursos en `Assets/Niveles/TamboPuna/`. Mantener frío, abrigo y comparación de registros como sistemas distintos. El estado térmico no debe entrar en el sistema de resistencia como una resta oculta. Compartir la puerta y primer tramo de descenso con el 10; reutilizar materiales de ichu y piedra, pero crear vegetación y luz propias de altura.
+
+### NIVEL 10 — El descenso vigilado
+
+**Lugar y duración:** salida del tambo alto, quebradas secas, escalones antiguos y camino de la vertiente occidental; 9–12 minutos. **Objetivo:** conservar el quipu y alcanzar el valle bajo. La amenaza pasa de observar a perseguir, con preparación y rutas alternativas.
+
+#### Secuencia principal
+
+El comienzo conserva la puerta, la especialista y la orientación del final del nivel 9. El clima se vuelve más seco conforme se desciende. Un plano amplio revela el serpenteo del camino y tres puntos de refugio. El minimapa muestra distancia recorrida y terreno conocido, sin revelar automáticamente patrullas ocultas.
+
+1. **Reconocimiento.** Desde una atalaya Wayra observa un grupo armado controlando la salida inferior. Puede marcar mentalmente un paso entre terrazas, escuchar una conversación sobre la orden falsa y recoger una ración. Estos hombres no representan a un pueblo histórico concreto ni a todos los opositores del Inca: son personajes de la trama ficticia.
+2. **Primer bloqueo.** Dos rutas: pasar agachado tras muros de piedra con pausas de sigilo o activar una campanilla de cuerda lejos del camino con la huaraca para atraer a los vigías. La huaraca también puede cortar una cuerda de señal a corta distancia. Fallar inicia persecución breve, no derrota instantánea.
+3. **Fuga por la quebrada.** Cuando los perseguidores confirman que Wayra lleva el quipu, se activa una carrera de 90–120 segundos dividida en tres sectores con controles. Saltos claros, un descenso por escalones y una roca que se desplaza después de un aviso. No usar corredores infinitos, cámara que vibra sin parar ni enemigos que aparezcan delante. Con resistencia baja hay desvíos caminables y abrigos donde perderlos de vista.
+4. **Decisión de provisiones.** Una chuspa caída contiene comida; recogerla cuesta tiempo y aumenta el riesgo de detección. Se puede dejar atrás. Wayra nunca pierde arbitrariamente el inventario completo. En la salida, una agricultora indica un cauce que conduce hacia las lomas costeras.
+
+**Controles y fallo.** Controles antes del bloqueo, al llegar al primer abrigo y tras la fuga. La persecución se reinicia desde su sector, conservando lo gastado y recogido. Los enemigos tienen visión, oído, búsqueda y retirada claros. Si lo alcanzan, se reproduce una captura breve y se vuelve al control; no mostrar muerte gráfica. Las rocas y muros tienen colliders sólidos, el jugador no puede entrar en ellos y la cámara no se hunde en la pared.
+
+**Cierre.** Tras ocultarse, Wayra ve el cambio de color del cielo y un sendero que baja hacia nubes bajas. La manta «EL MENSAJE SIGUE EN TUS MANOS» enlaza con el nivel 11 desde la salida del mismo abrigo. Se oye por primera vez una garúa suave.
+
+#### Dirección de la persecución
+
+La atalaya inicial permite planear antes de correr: se ven una pared con marcas, un puente bajo sobre un cauce seco, tres abrigos y el final de la quebrada. La persecución no comienza por cruzar un gatillo invisible, sino por una acción reconocible: un vigía identifica la chuspa de Wayra y grita al otro. Si Wayra pasó sigilosamente, la alarma puede empezar más adelante, pero se mantiene la misma ruta de salida. En cada sector hay un trayecto principal rápido y una variante de menor exigencia física. Una flecha de tela o mojones orientan en curvas cerradas sin llenar la pantalla de marcadores modernos.
+
+**Sector A, muros de terraza.** Un muro caído exige saltar bajo y luego girar. El primer enemigo queda atrás y no aparece teletransportado delante. **Sector B, cauce seco.** Wayra cruza un puente de piedra bajo o baja al cauce y vuelve a subir por una rampa; el puente es rápido, el cauce ofrece cobertura. **Sector C, roca móvil.** Un aviso de grava indica que una roca pequeña cerrará la ruta recta; la salida por un lateral ya se ve antes de que caiga. La roca se detiene apoyada en el suelo y no bloquea ambos caminos. La última curva conduce al abrigo seguro.
+
+La IA no necesita seguir exactamente todos los saltos del jugador: puede usar caminos predefinidos con señales de distancia, mantener presión y retirarse al perderlo. Evitar enemigos con velocidad infinita que compensen cualquier ventaja. El sonido de respiración crece con el esfuerzo; la música marca cada sector sin tapar indicaciones. La cámara amplía campo visual un poco al correr, sin vibración ni desenfoque que oculte apoyos. Si se acaba la resistencia, caminar por la variante segura y esconderse permite sobrevivir.
+
+#### Consecuencia narrativa y preparación del descenso
+
+Al recoger la chuspa caída, Wayra encuentra una marca usada también en los bultos desviados. Si no la recoge, la especialista del nivel 11 puede aportar la misma pista mediante conversación. De esta manera la elección altera el diálogo y la cantidad de provisiones, no bloquea la trama. En el abrigo, Wayra comprueba el quipu y dice: «Aún está conmigo». La agricultora señala la bajada hacia las lomas y explica que los relevos siguientes cubren un tramo mucho más largo que este mapa.
+
+Conservar el poncho del nivel 9 solo como prenda visual hasta que el clima se caliente. La desaparición del efecto de frío se muestra mediante cambio de ambiente y una frase, no mediante un reseteo inexplicado. En la salida, el terreno rocoso empieza a mostrar plantas bajas de loma y humedad nocturna. La garúa anticipa el nivel 11 antes de pulsar Siguiente.
+
+#### Producción y aceptación
+
+Escena propuesta `Assets/Scenes/Campana/Nivel10_DescensoVigilado.unity`; recursos propios en `Assets/Niveles/DescensoVigilado/`. Reutilizar controlador de sigilo del 7, huaraca del 6, rocas y muros con colliders y sistema de controles. La persecución necesita un controlador de sectores con eventos registrados, rutas alternativas y un modo de reintento reproducible. Un enemigo no debe cambiar la posición del jugador por colisión, ni esconderse dentro de una roca. Limitar polvo a las zonas del evento y reutilizar audio sin instanciar fuentes en cada paso.
+
+Comprobar en tres partidas: una sigilosa, una con alarma temprana y una con resistencia baja. Verificar que cada ruta llegue al abrigo, que las provisiones recogidas no reaparezcan, que el quipu nunca se pierda por un fallo y que el paso al nivel 11 empiece exactamente en la salida del abrigo. Medir duración sin alargarla mediante una carrera infinita.
+
+#### Reglas de detección y reintento
+
+Los perseguidores pueden ver a Wayra si la línea hacia su torso está despejada; la cobertura de roca y muro debe corresponder a la geometría. No detectar a través de una pared, debajo del terreno o a través de una loma. El sonido de pasos tiene radios distintos para caminar, correr y aterrizar. La huaraca contra una campanilla crea un foco sonoro temporal. Al perder de vista a Wayra, los enemigos investigan el último punto conocido unos segundos y luego vuelven al bloqueo o abandonan la búsqueda según el sector. Mostrar su estado con voz y postura, no con iconos enormes flotantes.
+
+Al comenzar la persecución, cerrar solo el acceso por el que ya llegaron los hombres, dejando visible el camino de escape. Un texto breve «Busca el abrigo tras el cauce» aparece durante los primeros segundos y se apaga. Cada sector tiene un punto seguro donde la cámara vuelve a una distancia normal. Si el jugador es capturado, reproducir un gesto breve de inmovilización y fundido; no quitarle el quipu ni borrar el nivel anterior. Al reintentar, restablecer posiciones de vigías y roca móvil de ese sector, pero conservar el inventario y objetos recogidos según el guardado. Evitar que el enemigo aparezca en el mismo punto de reaparición.
+
+La ruta lenta necesita tiempo suficiente para que un jugador sin resistencia encuentre cobertura. Las patrullas no deben avanzar a velocidad superior simplemente porque Wayra eligió caminar. Se probará con el valor mínimo de resistencia, sin coca y con el inventario vacío. Si no existe salida viable, se ajustan distancias y visión antes de subir la velocidad del personaje. En la ruta rápida, los saltos mantienen la animación normal y las manos no atraviesan el quipu o la capa al aterrizar.
+
+#### Paisaje y continuidad hacia la costa
+
+La quebrada empieza con piedra fría y termina con roca más seca, tierra y vegetación escasa. Hay un cauce seco con marcas de crecida antigua, pero no agua suspendida. El camino está construido sobre apoyos del terreno; muros cortos de piedra dan cobertura y borde. Las rocas del desprendimiento tienen tamaños desiguales y se asientan donde caen. La luz cambia lentamente hacia la tarde, y desde el abrigo se percibe bruma baja a lo lejos. Los edificios del nivel 9 permanecen atrás solo si la distancia visual lo permite; no duplicar casas al azar en laderas inclinadas.
+
+El diálogo de la agricultora al final puede variar: si Wayra obtuvo la marca de la chuspa, reconoce el símbolo y pregunta por el depósito; si no, solo pide dirección hacia el valle. En ambos casos ella lo orienta. El cierre no revela todavía el mar; deja oír garúa y muestra lomas bajas. El nivel 11 empieza exactamente en ese abrigo y desarrollará la llegada al océano con tiempo para observarla.
+
+### NIVEL 11 — Donde termina la montaña
+
+**Lugar y duración:** lomas de neblina costera, valle irrigado y primer mirador del océano Pacífico; 8–10 minutos. **Objetivo:** localizar a la encargada fiable del depósito, reunir una prueba del desvío y abrir el acceso a la posta final. El mar es parte del paisaje y del sonido, no un fondo plano azul.
+
+#### Transición de la sierra a la costa
+
+El nivel empieza en el abrigo del final del 10, con garúa y suelo húmedo. La montaña queda detrás; el camino baja por curvas hasta lomas con vegetación estacional, luego a un valle de cultivos y finalmente a una terraza desde la que se ve el mar. Un paso del tiempo breve y subtitulado representa los relevos intermedios: «Tras varios días por los caminos del oeste…». La ropa y provisiones de Wayra permanecen. Evitar que parezca que recorrió cientos de kilómetros en diez minutos.
+
+1. **Lomas en garúa.** Visibilidad cambiante, pero los bordes del camino y apoyos se ven siempre. El suelo resbaladizo exige bajar la velocidad en dos pendientes; correr sin cuidado provoca un deslizamiento corto recuperable, no una caída inevitable. Hay muros bajos de piedra y vegetación propia del clima, no los árboles densos de los niveles 6 y 7 reutilizados sin cambio.
+2. **Valle habitado.** Un canal de riego, cultivos y depósitos muestran actividad humana. Wayra conversa con un cuidador que vio retirar bultos de una posta antes de tiempo. Para obtener la prueba debe ayudar a cerrar una compuerta simple y cruzar por un puente de piedra bajo; un desvío permite evitar el agua. El agua sigue un cauce excavado y no flota ni termina en un rectángulo.
+3. **Rastreo del depósito.** La encargada señala dos marcas de carga: una corresponde a la ruta legítima y otra a un desvío reciente. Wayra contrasta lo oído en el nivel 9 con el registro del nivel 8. Una interacción de inspección breve confirma cuál puerta de la posta final debe evitar. La pista recompensa explorar, pero el diálogo principal asegura que nadie quede bloqueado por no hallar un objeto minúsculo.
+4. **Revelación del mar.** Al subir al mirador, la cámara abre lentamente el horizonte. Costa irregular, oleaje con espuma en orilla, bruma marina, aves lejanas y sonido de mar que crece de forma espacial. Se ve la posta final sobre una terraza, no sobre el agua. Una silueta de mensajero hace una señal incompleta antes de desaparecer tras un muro.
+
+**Recursos y controles.** Agua y cancha en el valle, ch’arki antes de la subida al mirador, coca opcional junto al depósito. Controles tras las lomas, junto a la encargada y en el mirador. La garúa reduce contraste, no añade una barra nueva. La música se abre en el primer vistazo al mar y baja al acercarse a la posta silenciosa.
+
+**Cierre.** Wayra toca el pututu desde el mirador. La posta responde con una sola nota cortada. La encargada dice: «Yo entraré por el depósito. Tú busca a quien debe recibir el registro». La manta «EL MAR Y LA ÚLTIMA POSTA» enlaza con el nivel 12 en esa misma terraza, con la posta, el mar, la luz y ambos personajes en idénticas posiciones.
+
+#### El valle y el primer mar
+
+El descenso no termina abruptamente en una playa. Primero se ve una franja de lomas húmedas y suelo arenoso; después un cauce que riega campos y caminos de tierra; solo desde un mirador alto aparece el horizonte del Pacífico. Esta secuencia espacial explica el paso de la sierra a la costa. El mar debe tener orilla irregular, olas que avanzan hacia la arena y espuma baja. No usar un plano azul que atraviese montañas ni agua que flote sobre un barranco. Rocas de costa parcialmente enterradas, aves a distancia y bruma dan escala.
+
+En las lomas, un deslizamiento se activa solo si Wayra corre sobre una superficie marcada como resbaladiza. Se ve cómo el pie pierde agarre, se permite corregir dirección y el personaje termina en una zona segura cercana. La consecuencia enseña a leer terreno, no repite un derrumbe mortal. Hay una ruta estable más larga. En el valle, la compuerta de riego tiene agua aguas arriba, canal tallado y tierra húmeda aguas abajo. Al cerrarla, desciende el caudal y queda accesible un puente bajo; la animación muestra manos en la madera y resistencia al empujar. Si el jugador se aleja, la compuerta vuelve a una posición lógica y no deja un collider invisible.
+
+La encargada del depósito es un personaje propio, no otra copia del protagonista. Conoce el orden de los bultos, pero no sabe lo ocurrido en Cajamarca. Su conversación distingue observación de interpretación: «Vi que salieron antes del turno» es un testimonio; «alguien alteró todas las rutas» sería una conclusión que todavía no posee. Wayra muestra el registro recuperado, ella reconoce la marca local y enseña un acceso de servicio. Si faltaba la pista de la chuspa del nivel 10, la marca del depósito la reemplaza. Su ayuda no convierte la investigación en una larga escena de texto: la acción principal es llegar, comprobar y preparar la entrada.
+
+#### Puesta en escena, interfaz y sonido
+
+La música cambia en el mirador después de un segundo de silencio; Wayra se detiene por decisión del jugador o al entrar lentamente en una zona amplia, nunca en un salto. La cámara sube unos grados y revela mar, posta y sendero de llegada en un plano continuo. El control vuelve en cuanto el jugador lo pide. El minimapa mantiene el norte y muestra la senda y el puesto costero, no una costa invertida. En el puesto se ve movimiento distante de dos figuras, pero no se revela aún su lealtad. El pututu tiene eco suave al aire libre y respuesta cortada desde la dirección real de la posta.
+
+Paso sobre grava húmeda, arena compacta y piedra con timbres distintos; garúa de baja intensidad, canal y oleaje regulados por distancia. El panel de objetivo se actualiza de «Busca la encargada» a «Acércate al mirador» y luego «Examina la posta». No tapar el horizonte con el minimapa ni usar subtítulos sobre las zonas de salto. La interfaz de pausa y la chuspa siguen funcionando con ratón liberado solo cuando se abre un menú.
+
+#### Guardado y pruebas específicas
+
+El primer control está tras la loma resbaladiza, el segundo en el depósito y el tercero en el mirador antes de la última conversación. Guardar el estado de compuerta, prueba encontrada y pututu tocado. Al reintentar, no dejar el canal seco si la compuerta aparece abierta, ni volver a otorgar alimento ya recogido. El nivel 12 comienza con la misma encargada, la señal de pututu apagándose y Wayra en el mismo borde del mirador.
+
+Comprobar: continuidad visual 10 → 11; dos rutas por la loma; corrección posible del deslizamiento; agua contenida y compuerta coherente; casa, puente y personajes asentados; prueba accesible aunque falte la pista opcional; mar con orilla y sonido; minimapa orientado; manta y enlace 11 → 12 sin salto de posición.
+
+#### Paisaje costero construido en capas
+
+El mapa no debe parecer una pieza de sierra pegada a un rectángulo de playa. El primer tercio conserva roca de quebrada y empieza a mostrar humedad; el segundo tiene lomas con vegetación baja y arena compactada; el último abre el valle irrigado, depósitos y costa. Las alturas descienden con continuidad. El camino mantiene un borde físico o una caída visible en tramos altos, y se ensancha cerca de cultivos. Los árboles aparecen donde hay agua; las lomas expuestas tienen plantas pequeñas, no un bosque idéntico al nivel 6. Rocas, canales y edificios usan alturas del terreno en sus bases para evitar flotación.
+
+El mar se ve desde tres distancias: primero una franja de horizonte entre bruma, luego la línea de costa y al final olas reconocibles. Se puede usar una malla de agua animada de bajo coste con espuma solo cerca de orilla. La superficie tiene profundidad aparente y límite con arena; no debe verse el borde de un plano ni atravesar el acantilado. El sonido pasa de remoto a cercano según la posición. Aves marinas se mantienen lejos de la cámara y no generan sombra dinámica individual.
+
+La compuerta de riego constituye una interacción diferente de correr y saltar: hay que observar el sentido del agua, soltar un pasador de madera, empujar la tabla y cruzar cuando el canal queda bajo. El cuidador ayuda con una frase si Wayra intenta cruzar antes. El canal sigue teniendo una ruta alternativa de tierra para quien no quiera manipular la compuerta; manipularla permite un atajo y un registro adicional. La acción no representa una tecnología moderna ni crea una presa gigantesca. El puente de piedra se coloca sobre el cauce y apoya en ambas orillas.
+
+#### Personajes, misión y cierre emocional
+
+El cuidador lleva ropa de trabajo y se mueve entre compuerta y campos. La encargada espera junto al depósito, donde tiene sentido su papel; no aparece como un NPC aislado en medio del sendero. Al mostrarle el registro, Wayra puede preguntar por el relevista desaparecido. Ella no conoce su destino, pero vio pasar a un corredor sin el bulto que debía transportar. Esto mantiene la historia del primer encargo presente sin resolverla con una frase fácil. El objetivo cambia a la última posta, y se ve físicamente desde el mirador antes del final.
+
+La revelación del mar es un respiro tras cinco niveles de peligros en altura. No añadir un nuevo puma ni un ataque sorpresa en ese plano. La amenaza vuelve con la respuesta cortada al pututu: una señal incompleta y dos figuras que se apartan de la entrada. Wayra y la encargada acuerdan entrar por lados distintos, pero ambos parten del mismo mirador al inicio del nivel 12. La manta final resume lo aprendido sin contar todavía quién alteró las entregas.
+
+**Organización prevista en Unity:** escena `Assets/Scenes/Campana/Nivel11_FinMontana.unity` y recursos en `Assets/Niveles/FinMontana/`. Separar cauce y compuerta de la malla de terreno para controlar estado y colisión. La costa puede usar malla de mar con animación de material y espuma local, sin cientos de objetos por ola. El mirador, la encargada y la última posta forman un enlace compartido con el nivel 12. Guardar compuerta, prueba del depósito y señal tocada de forma independiente.
 
 ### NIVEL 12 — El silencio del pututu
 
-**Escenario:** Centro administrativo de Vilcashuamán.
+**Lugar y duración:** terraza costera, depósito, patio y puesto administrativo junto al mar; 15–20 minutos la primera vez. Es el nivel más largo, con varios objetivos y un cierre jugable. **Meta:** proteger el quipu auténtico, descubrir quién desvió los relevos y lograr que la noticia llegue a una red de mensajeros fiable. La situación histórica de 1533 es más amplia que el antagonista ficticio: el jugador no «salva» ni «derriba» por sí solo al Tawantinsuyu.
 
-Wayra llega a su destino y toca el pututu, pero nadie responde. Encuentra guardias atacados y descubre que un funcionario imperial está colaborando con quienes interceptan los mensajes. Debe infiltrarse, superar a los enemigos y entregar el quipu auténtico a una autoridad de confianza.
+#### Marco histórico y tono
 
-Al recibir el quipu, la autoridad de confianza contrasta el registro con el recado oral de Wayra y descubre una advertencia: varias rutas del imperio han sido comprometidas y el próximo objetivo podría ser Cusco.
+La guerra entre Atahualpa y Huáscar, la llegada de los españoles, la captura de Atahualpa en 1532 y su muerte en julio de 1533 son hechos históricos. La información no viajaba instantáneamente: Wayra puede recibir una noticia tardía transmitida por otros corredores, sin estar presente en Cajamarca ni representar una escena de ejecución inventada. El uso del Qhapaq Ñan para comunicaciones y, después, por los invasores forma parte del contexto documentado [H1, H11]. El puesto costero, sus funcionarios, los mensajes concretos y la persecución de Wayra son ficción. No atribuir la conquista a un único traidor ni presentar a todos los pueblos no incas como enemigos.
 
-Wayra cree que su misión ha terminado, pero un chasqui herido llega desde el norte y pronuncia:
+#### Acto I — La posta que no responde · 0:00–4:00
 
-**«Las postas han dejado de responder... y el peligro ya está en camino hacia Cusco».**
+Wayra y la encargada comienzan en el mirador exacto del nivel 11. El mar y las lomas continúan sin cortes visibles. El pututu suena; el sonido rebota en muros de piedra, pero la respuesta es incompleta. El jugador debe descender por un acceso con dos alternativas: sendero expuesto con vigía o canal de servicio protegido por muros. Un pequeño desprendimiento bloquea el retorno inmediato, con aviso y ruta de salida, sin cerrar el nivel arbitrariamente.
 
-La cámara se aleja lentamente mientras se escucha un pututu en las montañas.
+En el patio hay una cuerda de señal cortada, huellas de varios corredores y provisiones que nadie retiró. Un guardia herido aún puede hablar: «Se llevaron el registro, no a todos los mensajeros». Wayra decide darle agua de su bolsa o tomar una vasija del patio. La ayuda no exige sacrificar un recurso imposible de recuperar. Se activa un control al terminar la conversación.
 
-**PANTALLA NEGRA.**
+El sendero expuesto tiene un muro de altura suficiente para cubrirse, una atalaya visible y dos turnos del vigía marcados por el toque de una campanilla. El canal de servicio es más lento, con agua baja y piedras resbaladizas; termina detrás de un depósito. No se permite nadar ni cruzar por mar abierto. La encargada acompaña a Wayra a una distancia segura, se agacha cuando él usa cobertura y espera en el patio si el jugador toma el camino expuesto. No teletransportarla delante de una puerta ni hacerla atravesar muros. Un diálogo corto al entrar sustituye una cinemática larga: **Encargada:** «Ese puesto debía responder con dos notas». **Wayra:** «Solo escuché una».
 
-**CONTINUARÁ...**
+El patio presenta tres pistas en orden visual: cuerda cortada a la altura del poste, fogón aún tibio y huellas que salen hacia el depósito. Examinar cualquiera actualiza el objetivo; las otras añaden contexto. El guardia herido señala que el desvío fue reciente y que la autoridad de confianza todavía está en el puesto. No sabe quién ordenó el cambio, por lo que no revela el misterio prematuramente. La interacción de agua usa el mismo sistema de chuspa del juego y la vasija alternativa se ve al lado de una pared, no aparece mágicamente tras seleccionar diálogo.
+
+#### Acto II — Pruebas y vidas · 4:00–9:00
+
+La encargada abre una puerta de depósito de cortina tejida y muestra cajas con marcas de destinos cambiados. Wayra reúne **dos de tres pruebas posibles**: el registro de entregas del nivel 8, una marca de carga del nivel 11 y el testimonio del guardia. Si el jugador omitió registros opcionales previos, las dos pruebas locales siguen disponibles; el final nunca depende de un coleccionable oculto. Un pequeño puzle consiste en ordenar el recorrido de dos bultos según fecha y posta, con explicación de la encargada. No simula descifrar quipus históricos sin especialista.
+
+Al investigar, una patrulla descubre el depósito. Hay tres soluciones viables: esconderse y salir por el patio trasero, distraer con la huaraca una campanilla exterior o cruzar por el techo bajo de ichu mediante un acceso preparado. Ninguna exige luchar cuerpo a cuerpo contra varios hombres. Los vigías señalan, llaman refuerzos y buscan durante un tiempo limitado; su comportamiento tiene estados claros. El jugador puede elegir entre asegurar la salida de la encargada o ir primero al archivo. Ambas rutas se reúnen antes de la entrega, con diálogo distinto.
+
+El depósito tiene objetos con peso y tamaño plausibles: bultos textiles, vasijas, cuerdas y una estantería de madera sencilla. Las marcas de carga están en etiquetas de tejido y arcilla, no en letras modernas impresas. Wayra manipula solo dos bultos relevantes y deja el resto como ambiente. El puzle ofrece un panel de manta con dos espacios para ordenar «salió de la sierra» y «debía llegar a la costa»; si se invierte, la encargada da una pista. Puede repetirse sin perder recursos. La recompensa no es un poder nuevo: se desbloquea una ruta de servicio y una línea de diálogo que identifica a quién mostrar las pruebas.
+
+**Ruta de rescate.** Si Wayra acompaña primero a la encargada, juntos aseguran una cortina lateral y ella guía al guardia herido hasta un patio protegido. El jugador deja el depósito durante unos 45 segundos y puede volver a recoger la prueba. **Ruta del archivo.** Si Wayra inspecciona primero, obtiene una marca adicional, pero la encargada espera oculta y los vigías cierran temporalmente la salida directa. El acceso por techo o patio trasero sigue abierto. Ambas variantes conservan a los tres personajes vivos y permiten llegar al quipucamayoc. La decisión altera el orden y el diálogo, no produce una falsa elección entre la vida de un aliado y la misión.
+
+La salida por techo es un tramo construido, con escalera de piedra, superficie de ichu reforzada y descenso preparado. No se salta sobre un techo decorativo sin collider ni se cae a través de fibras. La huaraca puede golpear la campanilla para distraer, pero no destruir una pared. Si Wayra es visto, tiene tiempo y ruta visible para huir; se evita el combate obligatorio contra múltiples patrulleros.
+
+#### Acto III — El mensaje auténtico · 9:00–13:00
+
+Wayra alcanza el patio del puesto. Un funcionario ficticio intenta aceptar una copia y enviar el quipu verdadero a otra ruta. Un quipucamayoc que llegó con un relevo escucha el recado oral de Wayra y compara los registros. La escena alterna control y diálogo: Wayra muestra las pruebas elegidas, responde a una pregunta sobre el destino y protege el quipu mientras la encargada cierra la salida de los vigías. Si el jugador se equivoca, el especialista pide revisar la prueba; no se destruye el mensaje ni se impone un final malo sin aviso.
+
+El antagonista admite haber desviado mensajes locales por interés y miedo durante la crisis, sin afirmar que organizó hechos históricos de 1532–1533. Su captura no resuelve la guerra ni la invasión. La secuencia jugable final usa las habilidades aprendidas: cruzar el patio bajo cobertura, saltar un obstáculo caído, accionar la cuerda de señal restaurada y tocar el pututu real de la cintura. La música baja para que el sonido se escuche completo. Desde otra posta llega una respuesta; luego otra más lejana. La red todavía tiene personas dispuestas a transmitir el aviso.
+
+La autoridad de confianza no acepta automáticamente a Wayra porque lleve el uniforme de chasqui. El quipucamayoc solicita tres cosas: origen del encargo, recado oral y registro de relevo. Wayra los proporciona mediante el diálogo y las pruebas reunidas. El jugador selecciona la evidencia física que contradice la copia; una selección errónea provoca una aclaración, no una condena. La especialista del nivel 9 puede ser recordada por nombre en el diálogo, de modo que la investigación de capítulos anteriores tenga efecto aquí. La cámara muestra manos, quipu y rostros en alternancia; ninguna mano atraviesa la manta o el objeto.
+
+Propuesta de diálogo central:
+
+1. **Funcionario:** «Deja el quipu aquí. La ruta fue cambiada por orden del puesto».
+2. **Wayra:** «La orden no coincide con el registro de la montaña ni con el recado que recibí».
+3. **Quipucamayoc:** «Dime quién te entregó el mensaje y a qué posta debía seguir».
+4. **Wayra:** «Salí de la posta cercana a Cusco. Cada relevo debía conservar este destino».
+5. **Encargada:** «Estos bultos salieron antes del turno. Yo misma vi la marca de carga».
+6. **Funcionario:** «Los caminos ya no obedecen como antes. Pensé que desviar los avisos me daría tiempo».
+7. **Quipucamayoc:** «Tu miedo no cambia el mensaje. Restablezcan la señal».
+
+El funcionario no explica «la caída del imperio» ni confiesa una conspiración omnipotente. La secuencia pasa enseguida al patio: un vigía intenta cortar otra vez la cuerda, Wayra se cubre tras un muro, rodea una piedra caída y alcanza el poste. El objetivo cambia con claridad de «Protege el quipu» a «Restablece la señal». Tras atar la cuerda, el jugador mantiene E para tensarla y F solo si necesita distraer al vigía; hay ruta de sigilo sin lanzar. Finalmente pulsa E para tocar el pututu. El sonido completo y las respuestas distantes constituyen la recompensa jugable, no solo un vídeo de cierre.
+
+#### Acto IV — La noticia del norte · 13:00–18:00
+
+Tras la entrega, un chasqui agotado entra desde el camino costero. La cámara no corta a una batalla inexistente: permanece con los mensajeros. Él comunica que Atahualpa murió en Cajamarca. Se deja un silencio breve y se muestra la reacción de Wayra, la encargada y el quipucamayoc sin dramatizar con gritos ni afirmar que esta posta fue la primera en saberlo. La noticia histórica se presenta como mensaje recibido, con subtítulo que ubica Cajamarca lejos de la escena [H11].
+
+Wayra pregunta: «¿A quién avisamos ahora?». La especialista responde: «A quienes siguen en el camino. El mensaje no termina aquí». El jugador recupera el control para una última acción voluntaria: entregar la copia corregida a dos relevistas que parten en direcciones distintas. Uno va hacia la sierra; otro sigue la costa. Wayra los ve correr mientras el mar ocupa el fondo. No se suicida ni se arroja al barranco: no hay base histórica para presentar ese destino como el de los últimos chasquis. El cierre es triste por la noticia, pero muestra que las personas y sus caminos continúan.
+
+La llegada del corredor del norte debe sentirse distinta de los diálogos de los niveles previos: se oye una carrera agotada y un pututu débil, el personaje entra por el mismo camino visible, se apoya en el muro y pide agua. La noticia se expresa con frases cortas. **Corredor:** «Vengo de relevos del norte. Atahualpa ha muerto en Cajamarca». Nadie pronuncia inmediatamente un discurso largo. Se dejan unos segundos con viento, mar y gestos discretos; Wayra baja la mirada, la encargada sostiene la cuerda y el especialista guarda el registro. El subtítulo contextual ubica la información como noticia que viajó por la red, no como hecho ocurrido en esa costa ante los personajes.
+
+El jugador puede acercarse a los dos relevistas y elegir primero a quién entregar una copia. La elección cambia el orden de salida y una línea final de Wayra; ambos mensajes parten. La entrega usa mano a mano y un gesto de asentimiento, sin copiar el mismo movimiento robótico del nivel 2. Si el jugador tarda, los relevistas esperan en puestos naturales y el mar sigue animado. No aparece un cronómetro que contradiga el tono del momento.
+
+#### Desenlace y créditos
+
+La cámara sigue unos segundos a los dos relevistas, vuelve al rostro de Wayra y asciende hasta mostrar camino, posta y mar en un mismo plano. Se oye el pututu a lo lejos y entra el título «EL ÚLTIMO MENSAJE». Texto final: «Wayra no pudo cambiar lo ocurrido en Cajamarca. Sí logró que su aviso llegara a quienes aún podían actuar». Luego aparece una nota histórica separada: «Atahualpa fue capturado en 1532 y ejecutado en julio de 1533. Wayra y esta misión son personajes y hechos ficticios inspirados en la red vial andina». Créditos y fuentes accesibles desde el menú, sin hacer pasar las escenas inventadas por reconstrucción documental.
+
+La manta final bordada ofrece **Repetir nivel**, **Menú principal** y **Ver créditos** con iconos y botones funcionales. No mostrar «Siguiente nivel» si este es el final de la campaña. Se puede omitir el plano final después de verlo una vez; la primera vez no se corta el diálogo sin que el jugador lo pida. Guardar el nivel completado antes de abrir la manta.
+
+#### Recursos, fallos y presentación
+
+Tres controles: al entrar en el patio, tras reunir pruebas y antes de restaurar la señal. Comida y agua disponibles en lugares lógicos; no habrá una carrera obligatoria que exija una cantidad exacta de resistencia. Los recursos gastados y pruebas aseguradas no se duplican al reintentar. Captura por vigías devuelve al último control con una transición breve; el quipu auténtico permanece en el inventario narrativo. Esc pausa incluso durante subtítulos y permite hacer clic sin que el ratón gire la cámara.
+
+El puesto usa muros de piedra, depósitos de barro, cuerdas, cortinas tejidas y techos de ichu con volumen; sin bisagras metálicas ni tablones modernos. El mar tiene costa, oleaje y sonido espacial de baja intensidad. Cada personaje se apoya en el suelo y cada puerta, piedra y pared tienen colisión coherente. Se reutilizan sistemas de movimiento, sigilo, huaraca, pututu, comida, diálogo y manta de cierre; el trabajo nuevo se concentra en secuencias, actuación, vegetación costera y horizonte marino.
+
+#### Cámara, sonido y actuación de cierre
+
+Cuatro encuadres especiales bastan: vista inicial desde el mirador, plano del depósito para la investigación, plano de manos y quipu en la confrontación y plano abierto de la respuesta de pututus. Todos vuelven al seguimiento normal mediante transición suave; si Wayra muere o se pausa, la cámara no queda atascada en un encuadre de diálogo. Evitar sacudidas constantes, zoom brusco y barras cinematográficas que oculten controles. Los subtítulos tienen tamaño legible y fondo tejido discreto, distintos de los letreros tallados del mundo.
+
+El audio organiza la tensión: mar y viento al entrar, silencio relativo en el depósito, pasos y voces durante la búsqueda, música grave al confrontar, pausa musical para la señal, respuesta de dos pututus a distinta distancia, y solo ambiente marino cuando llega la noticia. La voz grabada es opcional; si no existe, el diseño funciona con subtítulos temporizados y botón para avanzar. El sonido de muerte de Atahualpa no se ilustra con gritos o batalla fuera de pantalla: es una noticia recibida, no un espectáculo.
+
+La capa, el cabello y la ropa reaccionan a la brisa costera con amplitud moderada. Durante entrega, quipu y pututu, las manos siguen trayectorias preparadas fuera del pecho. El guardia herido conserva postura y apoyo; la encargada no se desliza al moverse; los relevistas parten con animación de carrera hacia puntos visibles y no desaparecen al cruzar la primera esquina. El plano final puede hacer un fundido después de que se alejen lo suficiente.
+
+#### Escena, guardado y pruebas de aceptación del final
+
+Escena propuesta `Assets/Scenes/Campana/Nivel12_SilencioPututu.unity`; recursos en `Assets/Niveles/SilencioPututu/`. Construir el puesto en módulos reutilizables: patio, depósito, puesto de señal, acceso por canal, acceso por techo y mirador compartido con el nivel 11. El enlace conserva el mismo prefab o subescena de mirador. Separar en componentes el estado de pruebas, el control de patrullas, el diálogo, la señal y los créditos. No hacer depender toda la misión de un único script que se rompa al repetir un evento.
+
+Guardar al llegar, tras reunir pruebas y antes de la señal. Guardar además las decisiones de rescate y el orden de salida de relevistas, sin convertirlas en múltiples finales históricamente incompatibles. Repetir nivel restaura el inicio del 12; reintentar restaura solo el último control con objetos ya consumidos según guardado; Continuar vuelve al último estado válido. Tras completar, el menú principal ofrece historia, créditos y repetir sin borrar la campaña. No habilitar un «nivel 13» inexistente.
+
+Comprobaciones obligatorias: 1) inicio idéntico al mirador final del 11; 2) dos accesos a la posta y tres salidas del depósito viables; 3) pruebas principales disponibles aunque falten pistas opcionales; 4) IA anticipable y sin paredes atravesadas; 5) todos los NPC apoyados y con diálogo en orden; 6) quipu auténtico nunca sustituido por la copia; 7) señal y respuestas audibles en dirección correcta; 8) noticia histórica fechada y separada de la ficción; 9) dos relevistas reciben copias y salen; 10) manta, créditos, pausa, cursor y guardado funcionan; 11) costa y mar no flotan; 12) partida completa desde el 11, FPS sostenidos y consola sin errores.
+
+**Comprobación de aceptación de los niveles 7–12:** jugar cada enlace desde el final del nivel previo; comprobar posición, orientación, resistencia, inventario y clima; verificar todas las rutas alternativas, controles y desenlaces; revisar que el minimapa no invierta el movimiento; que no haya roca, casa o agua flotante; que los textos no atraviesen geometría; que las cámaras no vibren ni entren en paredes; y medir duración, FPS y errores de consola en una partida continua. Son criterios de diseño pendientes de implementar y probar, no una declaración de que esas escenas ya existen.
 
 ---
 
@@ -926,9 +1340,9 @@ La cámara se aleja lentamente mientras se escucha un pututu en las montañas.
 
 ## FINAL Y CONTINUACIÓN
 
-**Capítulo I: El último mensaje** termina con Wayra descubriendo el sabotaje de las rutas imperiales.
+**Capítulo I: El último mensaje** termina con el quipu auténtico entregado, la señal de la posta restaurada y la noticia histórica de la muerte de Atahualpa recibida por los mensajeros. La aventura de Wayra y el desvío local son ficción.
 
-**Capítulo II: La sombra sobre Cusco** comenzaría con una misión urgente para advertir a la capital, descubrir quién está detrás de los ataques y evitar que la red de mensajeros colapse.
+**Capítulo II: La sombra sobre Cusco**, si se realiza, seguiría a los relevistas que llevan el aviso hacia la sierra. Tendría que tratar los acontecimientos posteriores con investigación histórica propia, sin atribuir el derrumbe del Estado a un solo villano ficticio.
 
 El segundo capítulo podría incorporar nuevas regiones, enemigos, personajes y decisiones que afecten el desarrollo de la historia.
 
@@ -968,4 +1382,5 @@ Texto educativo recomendado: «En los siglos XV y XVI, una red de mensajeros por
 - **[H3] Inca Garcilaso de la Vega — Comentarios reales, primera parte, «Postas y correos, y los despachos que llevaban».** Crónica publicada en 1609 que requiere lectura crítica; edición alojada por el Museo Histórico Regional de Cusco: https://museogarcilaso.culturacusco.gob.pe/mediaelement/pdf/3-ComentariosReales.pdf
 - **[H4] Consejo de Monumentos Nacionales de Chile — Qhapaq Ñan: el sistema vial andino y los incas en el norte de Chile.** Apartado sobre chasquis y correo: https://www.monumentos.gob.cl/sites/default/files/articles-55450_doc_pdf.pdf
 - **[H5] University Press of Colorado — «The Inka Capital Cusco as the Model of an Imperial Cultural Landscape».** Formación estatal y revisión de atribuciones a Pachacútec: https://read.upcolorado.com/read/d0ed6e41-13e1-48ab-8647-13eb36ce32d7/section/f1b00e58-d5ff-4223-9b1b-1444bfd9c887
+- **[H11] Smithsonian, National Museum of the American Indian — «El camino hacia la conquista».** Contexto de la guerra entre Atahualpa y Huáscar, encuentro y captura en 1532, muerte de Atahualpa en julio de 1533 y uso posterior del Qhapaq Ñan por los invasores: https://americanindian.si.edu/caminoinka/invasion/colonial-road.html
 - **[H10] Smithsonian Folklife Festival — Q’eswachaka Bridge.** Tecnología y mantenimiento comunitario: https://festival.si.edu/2015/peru/traditional-knowledge/qeswachaka-bridge/smithsonian

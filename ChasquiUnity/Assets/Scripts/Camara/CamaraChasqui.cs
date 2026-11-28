@@ -13,6 +13,7 @@ public sealed class CamaraChasqui : MonoBehaviour
     [SerializeField] float inclinacionMaxima = 65f;
     Vector3 velocidad;
     float giro, inclinacion, radio;
+    float distanciaLibre;
     float ultimoClick=float.NegativeInfinity;
     readonly RaycastHit[] contactos = new RaycastHit[24];
     Camera camaraCache;
@@ -27,6 +28,7 @@ public sealed class CamaraChasqui : MonoBehaviour
         camaraCache = GetComponent<Camera>();
         Vector3 offset=distancia-Vector3.up*alturaMirada;
         radio=Mathf.Max(2f,offset.magnitude);
+        distanciaLibre=radio;
         giro=Mathf.Atan2(-offset.x,-offset.z)*Mathf.Rad2Deg;
         inclinacion=Mathf.Clamp(Mathf.Atan2(offset.y,new Vector2(offset.x,offset.z).magnitude)*Mathf.Rad2Deg,inclinacionMinima,inclinacionMaxima);
         if(objetivo!=null){transform.position=objetivo.position+distancia;transform.LookAt(objetivo.position+Vector3.up*alturaMirada);}
@@ -49,7 +51,7 @@ public sealed class CamaraChasqui : MonoBehaviour
     }
     public void RestaurarOrientacion(float horizontal,float vertical)
     {
-        giro=horizontal;inclinacion=Mathf.Clamp(vertical,inclinacionMinima,inclinacionMaxima);velocidad=Vector3.zero;
+        giro=horizontal;inclinacion=Mathf.Clamp(vertical,inclinacionMinima,inclinacionMaxima);velocidad=Vector3.zero;distanciaLibre=radio;
         transform.rotation=Quaternion.Euler(inclinacion,giro,0);
         if(objetivo!=null)transform.position=objetivo.position+Vector3.up*alturaMirada+transform.rotation*Vector3.back*radio;
     }
@@ -76,9 +78,10 @@ public sealed class CamaraChasqui : MonoBehaviour
             longitud=Mathf.Min(longitud,Mathf.Max(.5f,contactos[i].distance-.12f));
         }
         Vector3 deseada=centro+direccion*longitud;
-        // Acercamiento inmediato al obstaculo y retorno suave al alejarse.
-        if(Vector3.Distance(transform.position,centro)>longitud+.15f){transform.position=deseada;velocidad=Vector3.zero;}
+        // El retraso normal del seguimiento no es una colision: no debe provocar saltos de camara.
+        if(longitud<distanciaLibre-.15f){transform.position=deseada;velocidad=Vector3.zero;}
         else transform.position=Vector3.SmoothDamp(transform.position,deseada,ref velocidad,suavidad);
+        distanciaLibre=longitud;
         transform.LookAt(centro);
     }
     void OnApplicationFocus(bool foco){if(!foco)CapturarRaton(false);}
