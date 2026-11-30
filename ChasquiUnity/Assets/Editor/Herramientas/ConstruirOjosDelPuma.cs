@@ -12,7 +12,7 @@ public static class ConstruirOjosDelPuma
     const string Carpeta = "Assets/Niveles/OjosPuma";
     static Terrain terreno, anterior;
     static Transform mundo;
-    static Material piedra, camino, tronco, hojas, paja, pelaje, oscuro;
+    static Material piedra, camino, tronco, hojas, paja, pelaje, oscuro, vientre, hocico, interiorOreja;
     static Mesh roca, troncoMesh, copaMesh;
     static float inicioX;
 
@@ -65,6 +65,9 @@ public static class ConstruirOjosDelPuma
         copaMesh = Cargar<Mesh>("Assets/Niveles/Valle/Copa0.asset");
         pelaje = Material("Pelaje del puma", new Color(.59f, .38f, .20f));
         oscuro = Material("Ojos y sombra del puma", new Color(.12f, .09f, .055f));
+        vientre = Material("Pecho claro del puma", new Color(.72f, .58f, .39f));
+        hocico = Material("Hocico claro del puma", new Color(.79f, .69f, .53f));
+        interiorOreja = Material("Interior oscuro de oreja", new Color(.31f, .18f, .13f));
 
         // La zona de llegada del nivel 5 permanece en sus coordenadas originales.
         var nivel = fuente.gameObject.AddComponent<NivelSeisChaski>();
@@ -235,17 +238,26 @@ public static class ConstruirOjosDelPuma
         var c = root.AddComponent<CapsuleCollider>(); c.direction = 2; c.center = new Vector3(0, .1f, 0); c.height = 1.5f; c.radius = .38f;
         ai.cuerpo = Parte("Cuerpo · respiración", PrimitiveType.Capsule, root.transform, new Vector3(0, .12f, 0), new Vector3(.65f, .76f, .56f), pelaje).transform;
         ai.cuerpo.localRotation = Quaternion.Euler(90, 0, 0);
+        Parte("Pecho y garganta", PrimitiveType.Sphere, root.transform, new Vector3(0, .02f, .48f), new Vector3(.48f, .53f, .39f), vientre);
+        Parte("Lomo musculoso", PrimitiveType.Sphere, root.transform, new Vector3(0, .22f, -.35f), new Vector3(.64f, .51f, .66f), pelaje);
         ai.cabeza = Parte("Cabeza · atención", PrimitiveType.Sphere, root.transform, new Vector3(0, .32f, .81f), new Vector3(.48f, .42f, .46f), pelaje).transform;
-        Parte("Hocico", PrimitiveType.Sphere, ai.cabeza, new Vector3(0, -.1f, .26f), new Vector3(.30f, .19f, .29f), pelaje);
-        Parte("Nariz", PrimitiveType.Sphere, ai.cabeza, new Vector3(0, -.07f, .4f), new Vector3(.13f, .09f, .08f), oscuro);
+        Parte("Hocico izquierdo", PrimitiveType.Sphere, ai.cabeza, new Vector3(-.10f, -.10f, .29f), new Vector3(.20f, .16f, .23f), hocico);
+        Parte("Hocico derecho", PrimitiveType.Sphere, ai.cabeza, new Vector3(.10f, -.10f, .29f), new Vector3(.20f, .16f, .23f), hocico);
+        ai.mandibula = Parte("Mandíbula · mordida", PrimitiveType.Sphere, ai.cabeza, new Vector3(0, -.19f, .22f), new Vector3(.29f, .10f, .28f), vientre).transform;
+        Parte("Nariz", PrimitiveType.Sphere, ai.cabeza, new Vector3(0, -.04f, .42f), new Vector3(.13f, .08f, .08f), oscuro);
         foreach (int lado in new[] { -1, 1 })
         {
             Parte("Oreja", PrimitiveType.Sphere, ai.cabeza, new Vector3(lado * .18f, .19f, -.03f), new Vector3(.17f, .22f, .13f), pelaje);
-            Parte("Ojo", PrimitiveType.Sphere, ai.cabeza, new Vector3(lado * .16f, .055f, .35f), new Vector3(.07f, .055f, .05f), oscuro);
+            Parte("Interior de oreja", PrimitiveType.Sphere, ai.cabeza, new Vector3(lado * .18f, .20f, .045f), new Vector3(.10f, .14f, .03f), interiorOreja);
+            Parte("Ojo", PrimitiveType.Sphere, ai.cabeza, new Vector3(lado * .16f, .055f, .35f), new Vector3(.07f, .045f, .05f), oscuro);
+            Parte("Bigotera", PrimitiveType.Sphere, ai.cabeza, new Vector3(lado * .18f, -.10f, .39f), new Vector3(.07f, .04f, .025f), oscuro);
             foreach (int delantero in new[] { -1, 1 })
             {
                 var pata = new GameObject("Pata · articulación").transform; pata.SetParent(root.transform, false); pata.localPosition = new Vector3(lado * .28f, -.12f, delantero * .48f);
                 Parte("Pata", PrimitiveType.Capsule, pata, new Vector3(0, -.25f, 0), new Vector3(.18f, .3f, .18f), pelaje);
+                Parte("Zarpa", PrimitiveType.Sphere, pata, new Vector3(0, -.48f, .10f), new Vector3(.22f, .10f, .27f), pelaje);
+                for (int dedo = -1; dedo <= 1; dedo++)
+                    Parte("Dedo de zarpa", PrimitiveType.Sphere, pata, new Vector3(dedo * .11f, -.52f, .28f), new Vector3(.09f, .06f, .12f), vientre);
                 if (delantero > 0 && lado < 0) ai.pataDelanteraIzquierda = pata;
                 if (delantero > 0 && lado > 0) ai.pataDelanteraDerecha = pata;
                 if (delantero < 0 && lado < 0) ai.pataTraseraIzquierda = pata;

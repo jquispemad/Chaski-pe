@@ -11146,6 +11146,39 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 314836946}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!21 &316072635
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Georgia
+  m_Shader: {fileID: 10101, guid: 0000000000000000e000000000000000, type: 0}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 1882558790}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats: []
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!1 &321202513
 GameObject:
   m_ObjectHideFlags: 0
@@ -15453,7 +15486,7 @@ TextMesh:
   m_FontSize: 80
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 974879969}
+  m_Font: {fileID: 1732497869}
   m_Color:
     serializedVersion: 2
     rgba: 4294967295
@@ -15482,7 +15515,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 1735604768}
+  - {fileID: 316072635}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -48713,7 +48746,7 @@ TextMesh:
   m_FontSize: 80
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 974879969}
+  m_Font: {fileID: 1732497869}
   m_Color:
     serializedVersion: 2
     rgba: 4294967295
@@ -48742,7 +48775,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 1735604768}
+  - {fileID: 316072635}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -57944,7 +57977,7 @@ TextMesh:
   m_FontSize: 80
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 974879969}
+  m_Font: {fileID: 1732497869}
   m_Color:
     serializedVersion: 2
     rgba: 4294967295
@@ -57973,7 +58006,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 1735604768}
+  - {fileID: 316072635}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -64454,38 +64487,6 @@ Transform:
   - {fileID: 256316455}
   m_Father: {fileID: 200643932}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!128 &974879969
-Font:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Georgia
-  serializedVersion: 5
-  m_LineSpacing: 27.269531
-  m_DefaultMaterial: {fileID: 1735604768}
-  m_FontSize: 24
-  m_Texture: {fileID: 1904823715}
-  m_AsciiStartOffset: 0
-  m_Tracking: 1
-  m_CharacterSpacing: 0
-  m_CharacterPadding: 1
-  m_ConvertCase: -2
-  m_CharacterRects: []
-  m_KerningValues: []
-  m_PixelScale: 0.1
-  m_FontData: 
-  m_Ascent: 22.007812
-  m_Descent: 0
-  m_DefaultStyle: 0
-  m_FontNames:
-  - Georgia
-  - Times New Roman
-  - DejaVu Serif
-  m_FallbackFonts: []
-  m_FontRenderingMode: 0
-  m_UseLegacyBoundsCalculation: 0
-  m_ShouldRoundAdvanceValue: 1
 --- !u!1 &977469613
 GameObject:
   m_ObjectHideFlags: 0
@@ -66415,7 +66416,7 @@ Transform:
   m_GameObject: {fileID: 1046877228}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 17.920052, y: 31.804989, z: 488.3}
+  m_LocalPosition: {x: 17.920052, y: 31.804987, z: 488.3}
   m_LocalScale: {x: 1.9308819, y: 3.3770504, z: 2.448846}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -90206,7 +90207,7 @@ TextMesh:
   m_FontSize: 80
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 974879969}
+  m_Font: {fileID: 1732497869}
   m_Color:
     serializedVersion: 2
     rgba: 4294967295
@@ -90235,7 +90236,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 1735604768}
+  - {fileID: 316072635}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -91113,7 +91114,7 @@ TextMesh:
   m_FontSize: 80
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 974879969}
+  m_Font: {fileID: 1732497869}
   m_Color:
     serializedVersion: 2
     rgba: 4294967295
@@ -91142,7 +91143,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 1735604768}
+  - {fileID: 316072635}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -96429,6 +96430,38 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1731582142}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!128 &1732497869
+Font:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Georgia
+  serializedVersion: 5
+  m_LineSpacing: 27.269531
+  m_DefaultMaterial: {fileID: 316072635}
+  m_FontSize: 24
+  m_Texture: {fileID: 1882558790}
+  m_AsciiStartOffset: 0
+  m_Tracking: 1
+  m_CharacterSpacing: 0
+  m_CharacterPadding: 1
+  m_ConvertCase: -2
+  m_CharacterRects: []
+  m_KerningValues: []
+  m_PixelScale: 0.1
+  m_FontData: 
+  m_Ascent: 22.007812
+  m_Descent: 0
+  m_DefaultStyle: 0
+  m_FontNames:
+  - Georgia
+  - Times New Roman
+  - DejaVu Serif
+  m_FallbackFonts: []
+  m_FontRenderingMode: 0
+  m_UseLegacyBoundsCalculation: 0
+  m_ShouldRoundAdvanceValue: 1
 --- !u!1 &1732532951
 GameObject:
   m_ObjectHideFlags: 0
@@ -96541,39 +96574,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1732532951}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!21 &1735604768
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Georgia
-  m_Shader: {fileID: 10101, guid: 0000000000000000e000000000000000, type: 0}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _MainTex:
-        m_Texture: {fileID: 1904823715}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats: []
-    m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
 --- !u!1 &1737849276
 GameObject:
   m_ObjectHideFlags: 0
@@ -99549,7 +99549,7 @@ TextMesh:
   m_FontSize: 80
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 974879969}
+  m_Font: {fileID: 1732497869}
   m_Color:
     serializedVersion: 2
     rgba: 4294967295
@@ -99578,7 +99578,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 1735604768}
+  - {fileID: 316072635}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -103356,6 +103356,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1137b19cb88173147a5714258747db49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RamasVientoChaski
+--- !u!28 &1882558790
+Texture2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Georgia
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 4
+  m_Width: 0
+  m_Height: 0
+  m_CompleteImageSize: 0
+  m_MipsStripped: 0
+  m_TextureFormat: 4
+  m_MipCount: 1
+  m_IsReadable: 1
+  m_IsPreProcessed: 0
+  m_IgnoreMipmapLimit: 0
+  m_MipmapLimitGroupName: 
+  m_StreamingMipmaps: 0
+  m_StreamingMipmapsPriority: 0
+  m_VTOnly: 0
+  m_AlphaIsTransparency: 0
+  m_ImageCount: 1
+  m_TextureDimension: 2
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 1
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 0
+    m_WrapV: 0
+    m_WrapW: 0
+  m_LightmapFormat: 0
+  m_ColorSpace: 0
+  m_PlatformBlob: 
+  image data: 0
+  _typelessdata: 
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
 --- !u!1 &1882885424
 GameObject:
   m_ObjectHideFlags: 0
@@ -103527,7 +103573,7 @@ Transform:
   m_GameObject: {fileID: 1888263547}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 19.908783, y: 31.865608, z: 479.7}
+  m_LocalPosition: {x: 19.908783, y: 31.865606, z: 479.7}
   m_LocalScale: {x: 1.4481614, y: 4.167424, z: 2.448846}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -104329,52 +104375,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1903361203}
   m_Mesh: {fileID: 4300000, guid: 72117972d182e3e4ea459ed0a6530647, type: 2}
---- !u!28 &1904823715
-Texture2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Georgia
-  m_ImageContentsHash:
-    serializedVersion: 2
-    Hash: 00000000000000000000000000000000
-  m_IsAlphaChannelOptional: 0
-  serializedVersion: 4
-  m_Width: 0
-  m_Height: 0
-  m_CompleteImageSize: 0
-  m_MipsStripped: 0
-  m_TextureFormat: 4
-  m_MipCount: 1
-  m_IsReadable: 1
-  m_IsPreProcessed: 0
-  m_IgnoreMipmapLimit: 0
-  m_MipmapLimitGroupName: 
-  m_StreamingMipmaps: 0
-  m_StreamingMipmapsPriority: 0
-  m_VTOnly: 0
-  m_AlphaIsTransparency: 0
-  m_ImageCount: 1
-  m_TextureDimension: 2
-  m_TextureSettings:
-    serializedVersion: 2
-    m_FilterMode: 1
-    m_Aniso: 1
-    m_MipBias: 0
-    m_WrapU: 0
-    m_WrapV: 0
-    m_WrapW: 0
-  m_LightmapFormat: 0
-  m_ColorSpace: 0
-  m_PlatformBlob: 
-  image data: 0
-  _typelessdata: 
-  m_StreamData:
-    serializedVersion: 2
-    offset: 0
-    size: 0
-    path: 
 --- !u!1 &1904928202
 GameObject:
   m_ObjectHideFlags: 0
@@ -104950,7 +104950,7 @@ Transform:
   m_GameObject: {fileID: 1924702681}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7942503, z: -0, w: 0.6075907}
-  m_LocalPosition: {x: 22.981802, y: 5.470481, z: -8.300018}
+  m_LocalPosition: {x: 22.981802, y: 5.4704804, z: -8.300018}
   m_LocalScale: {x: 1.6895216, y: 2.083712, z: 1.8366345}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -109911,6 +109911,7 @@ GameObject:
   - component: {fileID: 2063671610}
   - component: {fileID: 2063671609}
   - component: {fileID: 2063671608}
+  - component: {fileID: 2063671611}
   m_Layer: 0
   m_Name: "C\xEDrculo \xB7 entrega del aviso"
   m_TagString: Untagged
@@ -109925,7 +109926,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2063671607}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -109984,12 +109985,193 @@ Transform:
   m_GameObject: {fileID: 2063671607}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11.277456, y: 29.72058, z: 485}
+  m_LocalPosition: {x: 11.277456, y: 29.92802, z: 485}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!120 &2063671611
+LineRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2063671607}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 0
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 0a08eea10b4efee4db64863d9b5d5d8f, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Positions:
+  - {x: 12.677456, y: 29.849215, z: 485}
+  - {x: 12.670715, y: 29.857313, z: 485.13724}
+  - {x: 12.650556, y: 29.866823, z: 485.27313}
+  - {x: 12.617173, y: 29.873728, z: 485.4064}
+  - {x: 12.570888, y: 29.878546, z: 485.53577}
+  - {x: 12.512146, y: 29.883696, z: 485.65994}
+  - {x: 12.441514, y: 29.89057, z: 485.7778}
+  - {x: 12.359671, y: 29.897863, z: 485.88815}
+  - {x: 12.2674055, y: 29.903887, z: 485.98996}
+  - {x: 12.1656065, y: 29.912802, z: 486.0822}
+  - {x: 12.055255, y: 29.916845, z: 486.16406}
+  - {x: 11.937411, y: 29.917028, z: 486.23468}
+  - {x: 11.813213, y: 29.918032, z: 486.29343}
+  - {x: 11.683855, y: 29.918322, z: 486.33972}
+  - {x: 11.550583, y: 29.918299, z: 486.3731}
+  - {x: 11.4146805, y: 29.918997, z: 486.39325}
+  - {x: 11.277456, y: 29.918997, z: 486.4}
+  - {x: 11.140232, y: 29.918509, z: 486.39325}
+  - {x: 11.00433, y: 29.918509, z: 486.3731}
+  - {x: 10.8710575, y: 29.918509, z: 486.33972}
+  - {x: 10.741699, y: 29.918509, z: 486.29343}
+  - {x: 10.6175, y: 29.918509, z: 486.23468}
+  - {x: 10.499658, y: 29.918509, z: 486.16406}
+  - {x: 10.389306, y: 29.918509, z: 486.0822}
+  - {x: 10.287507, y: 29.918509, z: 485.98996}
+  - {x: 10.195242, y: 29.918509, z: 485.88815}
+  - {x: 10.113399, y: 29.918509, z: 485.7778}
+  - {x: 10.042767, y: 29.918509, z: 485.65994}
+  - {x: 9.984025, y: 29.918509, z: 485.53577}
+  - {x: 9.937739, y: 29.918509, z: 485.4064}
+  - {x: 9.904357, y: 29.918509, z: 485.27313}
+  - {x: 9.884197, y: 29.918509, z: 485.13724}
+  - {x: 9.877457, y: 29.918509, z: 485}
+  - {x: 9.884197, y: 29.918509, z: 484.86276}
+  - {x: 9.904357, y: 29.918509, z: 484.72687}
+  - {x: 9.93774, y: 29.918509, z: 484.5936}
+  - {x: 9.984025, y: 29.918509, z: 484.46423}
+  - {x: 10.042767, y: 29.918509, z: 484.34006}
+  - {x: 10.113399, y: 29.918509, z: 484.2222}
+  - {x: 10.195242, y: 29.918509, z: 484.11185}
+  - {x: 10.287507, y: 29.918509, z: 484.01004}
+  - {x: 10.389306, y: 29.918509, z: 483.9178}
+  - {x: 10.499659, y: 29.918509, z: 483.83594}
+  - {x: 10.617501, y: 29.918509, z: 483.76532}
+  - {x: 10.7417, y: 29.918509, z: 483.70657}
+  - {x: 10.8710575, y: 29.918509, z: 483.66028}
+  - {x: 11.00433, y: 29.918509, z: 483.6269}
+  - {x: 11.140233, y: 29.918509, z: 483.60675}
+  - {x: 11.277456, y: 29.91802, z: 483.6}
+  - {x: 11.4146805, y: 29.917387, z: 483.60675}
+  - {x: 11.550583, y: 29.916761, z: 483.6269}
+  - {x: 11.683855, y: 29.916143, z: 483.66028}
+  - {x: 11.813213, y: 29.915548, z: 483.70657}
+  - {x: 11.937411, y: 29.914976, z: 483.76532}
+  - {x: 12.055255, y: 29.911097, z: 483.83594}
+  - {x: 12.1656065, y: 29.894213, z: 483.9178}
+  - {x: 12.267406, y: 29.879038, z: 484.01004}
+  - {x: 12.359671, y: 29.865717, z: 484.11185}
+  - {x: 12.441514, y: 29.854391, z: 484.2222}
+  - {x: 12.512146, y: 29.84823, z: 484.34006}
+  - {x: 12.570888, y: 29.844698, z: 484.46423}
+  - {x: 12.617173, y: 29.842676, z: 484.5936}
+  - {x: 12.650556, y: 29.842176, z: 484.72687}
+  - {x: 12.670715, y: 29.843206, z: 484.86276}
+  m_Parameters:
+    serializedVersion: 3
+    widthMultiplier: 1
+    widthCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.14
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0.14
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    colorGradient:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    numCornerVertices: 0
+    numCapVertices: 0
+    alignment: 0
+    textureMode: 0
+    textureScale: {x: 1, y: 1}
+    shadowBias: 0.5
+    generateLightingData: 0
+  m_UseWorldSpace: 1
+  m_Loop: 1
+  m_ApplyActiveColorSpace: 1
 --- !u!1 &2064805854
 GameObject:
   m_ObjectHideFlags: 0
@@ -110145,7 +110327,7 @@ Transform:
   m_GameObject: {fileID: 2075066978}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.9733518, z: -0, w: 0.2293172}
-  m_LocalPosition: {x: 0.2248578, y: 3.5969489, z: -4.5000305}
+  m_LocalPosition: {x: 0.2248578, y: 3.5969486, z: -4.5000305}
   m_LocalScale: {x: 0.6758086, y: 0.9340778, z: 1.224423}
   m_ConstrainProportionsScale: 0
   m_Children: []

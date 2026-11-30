@@ -26,6 +26,24 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Campana/Nivel06_OjosPuma.unity
     guid: 53cd296cb7f4e034e9373bade3c35ea0
+  - enabled: 1
+    path: Assets/Scenes/Campana/Nivel07_SendaNeblina.unity
+    guid: 3024b3385c49c85429d98e81422ab8d6
+  - enabled: 1
+    path: Assets/Scenes/Campana/Nivel08_RiscosRebeldes.unity
+    guid: 8f43068e31307d14a882dda579e8ced6
+  - enabled: 1
+    path: Assets/Scenes/Campana/Nivel09_PunaHelada.unity
+    guid: 53d05224d3f3d5244b6fb479095f1407
+  - enabled: 1
+    path: Assets/Scenes/Campana/Nivel10_DescensoPeligroso.unity
+    guid: 29f99328eff9adf4ead23990da10ba02
+  - enabled: 1
+    path: Assets/Scenes/Campana/Nivel11_LomasDelMar.unity
+    guid: ce19e0d3e561b904ebeec7fe3033783b
+  - enabled: 1
+    path: Assets/Scenes/Campana/Nivel12_UltimoMensaje.unity
+    guid: 70168bd79fef8124d84fb6743b4bd182
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
   m_UseUCBPForAssetBundles: 0

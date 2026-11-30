@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,6 +12,7 @@ public sealed class NivelSeisChaski : MonoBehaviour
     public Transform[] controles;
     public RecursoValleVientos[] recursos;
     public PumaBosqueChaski puma;
+    public PumaBosqueChaski[] pumasExtra;
     public Material piedraMaterial;
 
     const string Prefijo = "Chaski.Nivel06.";
@@ -81,7 +83,7 @@ public sealed class NivelSeisChaski : MonoBehaviour
         for (int i = 0; i < 4; i++) raciones[i] = Mathf.Clamp(PlayerPrefs.GetInt(enlace ? "Chaski.Campana.Racion" + i : Prefijo + "Racion" + i, 0), 0, i == 1 ? 4 : 2);
         pumaSuperado = !enlace && PlayerPrefs.GetInt(Prefijo + "Puma", 0) == 1;
         foreach (var r in recursos) if (r != null && PlayerPrefs.GetInt(Prefijo + "Recogido." + r.identificador, 0) == 1) r.gameObject.SetActive(false);
-        if (pumaSuperado && puma != null) puma.gameObject.SetActive(false);
+        if (pumaSuperado) foreach (var animal in TodosLosPumas()) animal.gameObject.SetActive(false);
 
         Vector3 posicion = etapa > 0 ? controles[etapa - 1].position : inicio.position;
         if (enlace)
@@ -97,6 +99,7 @@ public sealed class NivelSeisChaski : MonoBehaviour
         posicionVisualAntesDeCaer = jugador.visual.localPosition;
         giroVisualAntesDeCaer = jugador.visual.localRotation;
         if (puma != null) { puma.wayra = jugador.transform; puma.terreno = bosque; puma.nivel = this; }
+        if (pumasExtra != null) foreach (var animal in pumasExtra) if (animal != null) { animal.wayra = jugador.transform; animal.terreno = bosque; animal.nivel = this; }
         CrearMapa();
         CrearRugido();
         AvisarPuma("El viajero señaló el sendero del bosque. Sigue sus huellas; no pierdas el aviso.");
@@ -129,7 +132,18 @@ public sealed class NivelSeisChaski : MonoBehaviour
 
     public void Rugir() { if (rugido != null && clipRugido != null) rugido.PlayOneShot(clipRugido); }
     public void AvisarPuma(string mensaje) { aviso = mensaje; avisoHasta = Time.time + 7; }
-    public void PumaAhuyentado() { pumaSuperado = true; PlayerPrefs.SetInt(Prefijo + "Puma", 1); Guardar(); AvisarPuma("El puma se aleja. El paso al campamento está libre."); audioNivel.Confirmar(); }
+    System.Collections.Generic.IEnumerable<PumaBosqueChaski> TodosLosPumas()
+    {
+        if (puma != null) yield return puma;
+        if (pumasExtra != null) foreach (var animal in pumasExtra) if (animal != null) yield return animal;
+    }
+    public void PumaAhuyentado(PumaBosqueChaski animal)
+    {
+        pumaSuperado = TodosLosPumas().All(x => !x.gameObject.activeSelf || x.Ahuyentado);
+        if (pumaSuperado) { PlayerPrefs.SetInt(Prefijo + "Puma", 1); Guardar(); AvisarPuma("Los pumas se alejan. El paso al campamento está libre."); }
+        else AvisarPuma("Un puma huye, pero aún se oyen otros en el bosque.");
+        audioNivel.Confirmar();
+    }
     public void AtaqueDelPuma() { if (pumaSuperado || muerto) return; muerto = true; tiempoMuerte = 0; posicionVisualAntesDeCaer = jugador.visual.localPosition; giroVisualAntesDeCaer = jugador.visual.localRotation; BloquearJugador(true); Rugir(); }
 
     public bool OcultoPorRoca(Vector3 desde, Vector3 hasta)
@@ -188,7 +202,7 @@ public sealed class NivelSeisChaski : MonoBehaviour
             if (tiempoPiedra >= .42f)
             {
                 Destroy(piedra); piedra = null;
-                if (puma != null && puma.gameObject.activeSelf && Vector3.Distance(finPiedra, puma.transform.position + Vector3.up * .5f) < 2.3f) puma.Ahuyentar();
+                foreach (var animal in TodosLosPumas()) if (animal.gameObject.activeSelf && Vector3.Distance(finPiedra, animal.transform.position + Vector3.up * .5f) < 2.3f) animal.Ahuyentar();
             }
         }
         if (coca > 0) coca = Mathf.Max(0, coca - Time.deltaTime);
@@ -196,10 +210,10 @@ public sealed class NivelSeisChaski : MonoBehaviour
         jugador.limitarCarrera = resistencia <= .1f || jugador.limitarCarrera && resistencia < 15;
         Vector3 pos = jugador.transform.position;
         if (pos.y < bosque.transform.position.y - 7) { Reintentar(); return; }
-        if (!pumaSuperado && pos.z > 750 && (puma == null || Vector3.Distance(pos, puma.transform.position) > 28))
+        if (!pumaSuperado && pos.z > 805 && TodosLosPumas().All(x => x.transform.position.z < pos.z - 28 || !x.gameObject.activeSelf))
         {
             pumaSuperado = true; PlayerPrefs.SetInt(Prefijo + "Puma", 1); Guardar();
-            if (puma != null) puma.gameObject.SetActive(false);
+            foreach (var animal in TodosLosPumas()) animal.gameObject.SetActive(false);
             AvisarPuma("Wayra dejó atrás al puma sin provocarlo.");
         }
         if (etapa < controles.Length && pos.z >= controles[etapa].position.z && jugador.EnSuelo) { puntoControl = controles[etapa++].position + Vector3.up * .12f; Guardar(); AvisarPuma("Punto de control · camino seguro"); }
@@ -241,10 +255,11 @@ public sealed class NivelSeisChaski : MonoBehaviour
         Destroy(piedra.GetComponent<Collider>()); piedra.transform.localScale = Vector3.one * .16f;
         if (piedraMaterial != null) piedra.GetComponent<Renderer>().sharedMaterial = piedraMaterial;
         inicioPiedra = manoLanzadora != null ? manoLanzadora.position : jugador.transform.position + Vector3.up * 1.35f + jugador.visual.forward * .45f;
-        bool alcance = puma != null && puma.gameObject.activeSelf && Vector3.Distance(jugador.transform.position, puma.transform.position) < 24;
-        Vector3 hacia = alcance ? puma.transform.position - jugador.transform.position : jugador.visual.forward;
-        if (alcance) alcance = Vector3.Dot(jugador.visual.forward, hacia.normalized) > .15f && !OcultoPorRoca(inicioPiedra, puma.transform.position);
-        finPiedra = alcance ? puma.transform.position + Vector3.up * .5f : inicioPiedra + jugador.visual.forward * 16;
+        var objetivo = TodosLosPumas().Where(x => x.gameObject.activeSelf && !x.Ahuyentado && Vector3.Distance(jugador.transform.position, x.transform.position) < 24)
+            .OrderBy(x => Vector3.Distance(jugador.transform.position, x.transform.position)).FirstOrDefault();
+        Vector3 hacia = objetivo != null ? objetivo.transform.position - jugador.transform.position : jugador.visual.forward;
+        bool alcance = objetivo != null && Vector3.Dot(jugador.visual.forward, hacia.normalized) > .15f && !OcultoPorRoca(inicioPiedra, objetivo.transform.position);
+        finPiedra = alcance ? objetivo.transform.position + Vector3.up * .5f : inicioPiedra + jugador.visual.forward * 16;
         tiempoPiedra = 0;
         AvisarPuma(alcance ? "Wayra lanza una piedra con la huaraca." : "La piedra no alcanza al puma. Apunta hacia él y evita las rocas.");
     }
@@ -296,7 +311,7 @@ public sealed class NivelSeisChaski : MonoBehaviour
         jugador.visual.localPosition = posicionVisualAntesDeCaer;
         jugador.visual.localRotation = giroVisualAntesDeCaer;
         jugador.Reubicar(puntoControl); BloquearJugador(false);
-        if (!pumaSuperado && puma != null) { puma.gameObject.SetActive(true); puma.Reiniciar(); }
+        if (!pumaSuperado) foreach (var animal in TodosLosPumas()) { animal.gameObject.SetActive(true); animal.Reiniciar(); }
         AvisarPuma("Vuelves al último punto seguro. Las provisiones se conservan.");
     }
     void Guardar()
@@ -319,7 +334,7 @@ public sealed class NivelSeisChaski : MonoBehaviour
         PrepararEstilos();
         Matrix4x4 anterior = GUI.matrix; float s = Mathf.Min(Screen.width / 1400f, Screen.height / 850f); GUI.matrix = Matrix4x4.Scale(Vector3.one * s);
         float w = Screen.width / s, h = Screen.height / s;
-        if (pausa || selector || muerto || terminado || frase >= 0)
+        if (pausa || selector || (muerto && tiempoMuerte >= 1.3f) || terminado || frase >= 0)
         {
             Panel(new Rect(0, 0, w, h)); var r = new Rect(w / 2 - 450, h / 2 - 280, 900, 560); if (manta != null) GUI.DrawTexture(r, manta); Panel(new Rect(r.x + 30, r.y + 30, r.width - 60, r.height - 60));
             if (muerto)
@@ -339,7 +354,7 @@ public sealed class NivelSeisChaski : MonoBehaviour
                 GUI.Label(new Rect(r.x + 60, r.y + 150, 770, 120), "Wayra conoce el peligro que espera en las aldeas. Debe proteger el quipu y seguir adelante.", texto);
                 if (GUI.Button(new Rect(r.x + 90, r.y + 370, 300, 60), "Repetir nivel", boton)) { PlayerPrefs.DeleteKey(Prefijo + "Control"); SceneManager.LoadScene("Nivel06_OjosPuma"); }
                 if (GUI.Button(new Rect(r.x + 495, r.y + 370, 300, 60), "Menú principal", boton)) SceneManager.LoadScene("InicioChaski");
-                GUI.Label(new Rect(r.x + 65, r.y + 465, 770, 38), "Siguiente nivel: territorio rebelde · en preparación", texto);
+                if (Application.CanStreamedLevelBeLoaded("Nivel07_SendaNeblina") && GUI.Button(new Rect(r.x + 300, r.y + 450, 300, 60), "Siguiente nivel", boton)) { Time.timeScale = 1; ProgresoChaski.EmpezarNivel(7); SceneManager.LoadScene("Nivel07_SendaNeblina"); }
             }
             else if (pausa)
             {
@@ -350,9 +365,11 @@ public sealed class NivelSeisChaski : MonoBehaviour
             }
             else if (selector)
             {
-                GUI.Label(new Rect(r.x + 60, r.y + 45, 770, 55), "CHUSPA · PROVISIONES", titulo);
-                for (int i = 0; i < 4; i++) if (GUI.Button(new Rect(r.x + 75, r.y + 110 + i * 72, 750, 58), (elegido == i ? "→ " : "") + nombres[i] + " × " + raciones[i] + " · +" + recupera[i] + " resistencia", boton)) Consumir(i);
-                if (GUI.Button(new Rect(r.x + 300, r.y + 440, 300, 55), "Cerrar", boton)) CerrarChuspa();
+                GUI.Label(new Rect(r.x + 60, r.y + 55, 770, 45), "CHUSPA · ELIGE UNA RACIÓN", titulo);
+                string[] efectos = { "+10 resistencia · gasto −20 % durante 20 s", "+20 resistencia · 2,8 s", "+45 resistencia · 3,6 s", "+30 resistencia · 3 s" };
+                for (int i = 0; i < 4; i++) if (GUI.Button(new Rect(r.x + 60, r.y + 120 + i * 72, 780, 60), (elegido == i ? "→ " : "") + nombres[i] + " × " + raciones[i] + " · " + efectos[i], boton)) { elegido = i; Consumir(i); }
+                GUI.Label(new Rect(r.x + 65, r.y + 430, 770, 40), "Flechas · elegir    E · consumir    Esc · cerrar", texto);
+                if (GUI.Button(new Rect(r.x + 300, r.y + 475, 300, 48), "Cerrar", boton)) CerrarChuspa();
             }
         }
         else

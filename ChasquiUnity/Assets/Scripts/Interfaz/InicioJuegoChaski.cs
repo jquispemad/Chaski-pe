@@ -10,6 +10,8 @@ public sealed class InicioJuegoChaski:MonoBehaviour
     Texture2D tejido;
     AudioSource audioMenu;
     int pantalla,pagina;
+    static readonly string[] escenasNivel={"", "Nivel01_PrimeraMision", "Nivel02_PrimerRecorrido", "Nivel03_ValleVientos", "Nivel04_PuenteAbismo", "Nivel05_MontanaSagrada", "Nivel06_OjosPuma", "Nivel07_SendaNeblina", "Nivel08_RiscosRebeldes", "Nivel09_PunaHelada", "Nivel10_DescensoPeligroso", "Nivel11_LomasDelMar", "Nivel12_UltimoMensaje"};
+    static readonly string[] nombresNivel={"", "La primera misión", "Primer recorrido", "Valle de los vientos", "Puente del abismo", "Montaña sagrada", "Los ojos del puma", "Senda de neblina", "Riscos rebeldes", "Puna helada", "Descenso peligroso", "Lomas del mar", "Último mensaje"};
     bool comenzar;
     float volumen;
     readonly string[][] dialogos={
@@ -67,6 +69,7 @@ public sealed class InicioJuegoChaski:MonoBehaviour
         else if(pantalla==2)Historia(w,h);
         else if(pantalla==3)Historieta(w,h);
         else if(pantalla==4)Opciones(w,h);
+        else if(pantalla==5)ElegirNivel(w,h);
         GUI.matrix=anterior;
     }
     void Marco(Rect r,string nombre)
@@ -78,13 +81,14 @@ public sealed class InicioJuegoChaski:MonoBehaviour
     {
         var r=new Rect(36,30,480,h-60);Marco(r,"CHASKI");
         GUI.Label(new Rect(81,116,390,65),"EL ÚLTIMO MENSAJE",Estilo(23,true));
-        bool continuar=PlayerPrefs.GetInt("Chaski.Campana.Iniciada",0)==1 || PlayerPrefs.GetInt("Chaski.PrimeraMisionCompletada",0)==1 || PlayerPrefs.HasKey("Chaski.Nivel02.Control");
-        if(Boton(new Rect(81,215,390,62),"Continuar",continuar))Cargar(PlayerPrefs.GetInt("Chaski.Nivel05.Completado",0)==1&&Application.CanStreamedLevelBeLoaded("Nivel06_OjosPuma")?"Nivel06_OjosPuma":PlayerPrefs.GetInt("Chaski.Nivel04.Completado",0)==1&&Application.CanStreamedLevelBeLoaded("Nivel05_MontanaSagrada")?"Nivel05_MontanaSagrada":PlayerPrefs.GetInt("Chaski.Nivel03.Completado",0)==1?"Nivel04_PuenteAbismo":PlayerPrefs.GetInt("Chaski.Nivel02.Completado",0)==1?"Nivel03_ValleVientos":PlayerPrefs.GetInt("Chaski.PrimeraMisionCompletada",0)==1?"Nivel02_PrimerRecorrido":"Nivel01_PrimeraMision");
+        bool continuar=PlayerPrefs.GetInt("Chaski.Campana.Iniciada",0)==1 || PlayerPrefs.HasKey("Chaski.Continuar.Mayor") || PlayerPrefs.GetInt("Chaski.PrimeraMisionCompletada",0)==1 || PlayerPrefs.HasKey("Chaski.Nivel02.Control");
+        if(Boton(new Rect(81,215,390,62),"Continuar",continuar))Cargar(EscenaParaContinuar());
         if(Boton(new Rect(81,291,390,62),"Nueva partida")){comenzar=true;pagina=0;pantalla=3;}
         if(Boton(new Rect(81,367,390,62),"Historia"))pantalla=2;
         if(Boton(new Rect(81,443,390,62),"Historieta")){comenzar=false;pagina=0;pantalla=3;}
-        if(Boton(new Rect(81,519,390,62),"Opciones"))pantalla=4;
-        if(Boton(new Rect(81,595,390,62),"Salir"))
+        if(Boton(new Rect(81,519,390,62),"Elegir nivel"))pantalla=5;
+        if(Boton(new Rect(81,595,390,62),"Opciones"))pantalla=4;
+        if(Boton(new Rect(81,671,390,62),"Salir"))
         {
             #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying=false;
@@ -92,7 +96,21 @@ public sealed class InicioJuegoChaski:MonoBehaviour
             Application.Quit();
             #endif
         }
-        GUI.Label(new Rect(81,h-138,390,62),"Una aventura de Wayra por los caminos del Tahuantinsuyo",Estilo(18));
+        GUI.Label(new Rect(81,h-118,390,62),"Wayra por los caminos del Tahuantinsuyo",Estilo(18));
+    }
+    void ElegirNivel(float w,float h)
+    {
+        var r=new Rect(w*.08f,35,w*.84f,h-70);Marco(r,"ELEGIR NIVEL");
+        GUI.Label(new Rect(r.x+55,r.y+93,r.width-110,40),"Acceso temporal para probar cualquier tramo del camino",Estilo(23));
+        float ancho=(r.width-150)/3f;
+        for(int n=1;n<=12;n++)
+        {
+            int columna=(n-1)%3,fila=(n-1)/3;
+            var botonNivel=new Rect(r.x+55+columna*(ancho+20),r.y+150+fila*115,ancho,78);
+            if(Boton(botonNivel,n.ToString("00")+" · "+nombresNivel[n],Application.CanStreamedLevelBeLoaded(escenasNivel[n]))) { ProgresoChaski.EmpezarNivel(n); Cargar(escenasNivel[n]); }
+        }
+        GUI.Label(new Rect(r.x+55,r.yMax-118,r.width-110,36),"El nivel elegido empieza desde el inicio. Continuar conserva el mayor avance.",Estilo(19));
+        if(Boton(new Rect(r.x+55,r.yMax-76,250,52),"Volver"))pantalla=1;
     }
     void Historia(float w,float h)
     {
@@ -122,6 +140,12 @@ public sealed class InicioJuegoChaski:MonoBehaviour
     void Avanzar(){if(pagina<2)pagina++;else if(comenzar)Nueva();else pantalla=1;}
     void Nueva()
     {
+        for(int n=7;n<=12;n++)
+        {
+            string p="Chaski.Nivel"+n.ToString("00")+".";
+            foreach(string clave in new[]{"Control","Paso","Completado","Resistencia","Vida","Coca","Racion0","Racion1","Racion2","Racion3"})PlayerPrefs.DeleteKey(p+clave);
+            for(int i=0;i<13;i++)PlayerPrefs.DeleteKey(p+"Recogido.campana-"+n+"-"+i);
+        }
         PlayerPrefs.DeleteKey("Chaski.Enlace34.Pendiente");
         PlayerPrefs.DeleteKey("Chaski.Enlace45.Pendiente");
         PlayerPrefs.DeleteKey("Chaski.Enlace56.Pendiente");
@@ -134,7 +158,7 @@ public sealed class InicioJuegoChaski:MonoBehaviour
         foreach(string k in new[]{"Resistencia","Coca","Racion0","Racion1","Racion2","Racion3"})PlayerPrefs.DeleteKey("Chaski.Campana."+k);
         foreach(string clave in new[]{"Control","Completado","Registro","Resistencia","Coca","Racion0","Racion1","Racion2","Racion3","Recogido.cancha-ladera","Recogido.cancha-refugio","Recogido.agua-refugio","Recogido.charki-desvio","Recogido.coca-ladera","Recogido.agua-tramo-medio","Recogido.charki-sendero","Recogido.cancha-tramo-final"})PlayerPrefs.DeleteKey("Chaski.Nivel03."+clave);
         foreach(string clave in new[]{"Chaski.PrimeraMisionCompletada","Chaski.Nivel02.Control","Chaski.Nivel02.X","Chaski.Nivel02.Y","Chaski.Nivel02.Z","Chaski.Nivel02.Completado","Chaski.Nivel02.Registro"})PlayerPrefs.DeleteKey(clave);
-        PlayerPrefs.SetInt("Chaski.Campana.Iniciada",1);PlayerPrefs.Save();Cargar("Nivel01_PrimeraMision");
+        ProgresoChaski.NuevaPartida();PlayerPrefs.SetInt("Chaski.Campana.Iniciada",1);PlayerPrefs.Save();Cargar("Nivel01_PrimeraMision");
     }
     void Opciones(float w,float h)
     {
@@ -146,5 +170,21 @@ public sealed class InicioJuegoChaski:MonoBehaviour
     }
     void GuardarOpciones(){PlayerPrefs.SetFloat("Chaski.Audio.Volumen",volumen);PlayerPrefs.Save();}
     static void Cargar(string nombre){Time.timeScale=1;SceneManager.LoadScene(nombre);}
+    static string EscenaParaContinuar()
+    {
+        int mayor=ProgresoChaski.NivelMasAlto();
+        if(mayor>=1&&mayor<escenasNivel.Length&&Application.CanStreamedLevelBeLoaded(escenasNivel[mayor]))return escenasNivel[mayor];
+        string[] nombres={"","","","","","","","SendaNeblina","RiscosRebeldes","PunaHelada","DescensoPeligroso","LomasDelMar","UltimoMensaje"};
+        for(int n=12;n>=7;n--)
+        {
+            string escena="Nivel"+n.ToString("00")+"_"+nombres[n];
+            if(Application.CanStreamedLevelBeLoaded(escena) && (PlayerPrefs.GetInt("Chaski.Nivel"+n.ToString("00")+".Control",0)>0 || PlayerPrefs.GetInt("Chaski.Nivel"+(n-1).ToString("00")+".Completado",0)==1))return escena;
+        }
+        if(PlayerPrefs.GetInt("Chaski.Nivel05.Completado",0)==1)return "Nivel06_OjosPuma";
+        if(PlayerPrefs.GetInt("Chaski.Nivel04.Completado",0)==1)return "Nivel05_MontanaSagrada";
+        if(PlayerPrefs.GetInt("Chaski.Nivel03.Completado",0)==1)return "Nivel04_PuenteAbismo";
+        if(PlayerPrefs.GetInt("Chaski.Nivel02.Completado",0)==1)return "Nivel03_ValleVientos";
+        return PlayerPrefs.GetInt("Chaski.PrimeraMisionCompletada",0)==1?"Nivel02_PrimerRecorrido":"Nivel01_PrimeraMision";
+    }
     void OnDestroy(){if(tejido!=null)Destroy(tejido);}
 }

@@ -67,7 +67,8 @@ public sealed class NivelCincoChaski:MonoBehaviour
         gesto=jugador.gameObject.AddComponent<ConsumoChaski>();jugador.SaltoIniciado+=GastarSalto;
         foreach(var t in jugador.GetComponentsInChildren<Transform>())if(t.name=="chest"){pechoViento=t;break;}
         titulo=FuenteCastellanaChaski.Obtener();texto=FuenteCastellanaChaski.Obtener();manta=InterfazIncaChasqui.CrearTejido();
-        circulo.gameObject.SetActive(false);puntoControl=jugador.transform.position;
+        // La meta permanece visible; el diálogo sigue exigiendo anunciar la llegada.
+        circulo.gameObject.SetActive(true);puntoControl=jugador.transform.position;
         etapa=Mathf.Clamp(PlayerPrefs.GetInt(Prefijo+"Control",0),0,controles.Length);
         if(etapa>0){puntoControl=controles[etapa-1].position;intro=0;jugador.Reubicar(puntoControl);}
         for(int i=0;i<4;i++)cantidad[i]=Mathf.Clamp(PlayerPrefs.GetInt(Prefijo+"Racion"+i,0),0,i==1?4:2);

@@ -3,7 +3,7 @@ using UnityEngine;
 // El puma se anima por articulaciones; el salto y la huida respetan el suelo real.
 public sealed class PumaBosqueChaski : MonoBehaviour
 {
-    public Transform cuerpo, cabeza, cola, pataDelanteraIzquierda, pataDelanteraDerecha, pataTraseraIzquierda, pataTraseraDerecha;
+    public Transform cuerpo, cabeza, mandibula, cola, pataDelanteraIzquierda, pataDelanteraDerecha, pataTraseraIzquierda, pataTraseraDerecha;
     public Transform wayra;
     public Terrain terreno;
     public NivelSeisChaski nivel;
@@ -39,13 +39,22 @@ public sealed class PumaBosqueChaski : MonoBehaviour
         if (cuerpo != null) cuerpo.localRotation = giroCuerpoOriginal;
         huida = 5f;
         acechando = false;
-        if (nivel != null) nivel.PumaAhuyentado();
+        if (nivel != null) nivel.PumaAhuyentado(this);
     }
 
     void Update()
     {
-        if (wayra == null || terreno == null || nivel == null || nivel.Bloqueado) return;
+        if (wayra == null || terreno == null || nivel == null) return;
         float dt = Time.deltaTime;
+        if (ataque > 0)
+        {
+            ataque += dt;
+            AnimarSalto(ataque);
+            if (ataque >= .92f && ataque - dt < .92f) nivel.AtaqueDelPuma();
+            if (ataque >= 2.25f) ataque = 0;
+            return;
+        }
+        if (nivel.Bloqueado) return;
         Vector3 hacia = wayra.position - transform.position;
         hacia.y = 0;
         float distancia = hacia.magnitude;
@@ -59,14 +68,6 @@ public sealed class PumaBosqueChaski : MonoBehaviour
             if (huida <= 0) gameObject.SetActive(false);
             return;
         }
-        if (ataque > 0)
-        {
-            ataque += dt;
-            AnimarSalto(ataque);
-            if (ataque >= 1.15f) { ataque = 0; nivel.AtaqueDelPuma(); }
-            return;
-        }
-
         if (distancia < radioAlerta && !oculto) { alerta = Mathf.Min(1, alerta + dt * .8f); acechando = true; }
         else alerta = Mathf.Max(0, alerta - dt * .45f);
 
@@ -116,17 +117,20 @@ public sealed class PumaBosqueChaski : MonoBehaviour
 
     void AnimarSalto(float t)
     {
-        float progreso = Mathf.Clamp01(t / 1.15f);
+        float progreso = Mathf.Clamp01(t / .92f);
         Vector3 p = transform.position;
         Vector3 blanco = wayra.position;
         blanco.y = 0;
         Vector3 rumbo = blanco - new Vector3(p.x, 0, p.z);
         if (rumbo.sqrMagnitude > .01f) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(rumbo), .2f);
-        p += transform.forward * (Time.deltaTime * 2.8f);
-        p.y = terreno.SampleHeight(p) + terreno.transform.position.y + .42f + Mathf.Sin(progreso * Mathf.PI) * 1.05f;
+        if (t < .92f) p += transform.forward * Mathf.Min(Time.deltaTime * 3.2f, Mathf.Max(0, rumbo.magnitude - .55f));
+        p.y = terreno.SampleHeight(p) + terreno.transform.position.y + .42f + Mathf.Sin(progreso * Mathf.PI) * .82f;
         transform.position = p;
-        if (cuerpo != null) cuerpo.localRotation = giroCuerpoOriginal * Quaternion.Euler(-28 * Mathf.Sin(progreso * Mathf.PI), 0, 0);
-        if (pataDelanteraIzquierda != null) pataDelanteraIzquierda.localRotation = Quaternion.Euler(-70, 0, 0);
-        if (pataDelanteraDerecha != null) pataDelanteraDerecha.localRotation = Quaternion.Euler(-70, 0, 0);
+        if (cuerpo != null) cuerpo.localRotation = giroCuerpoOriginal * Quaternion.Euler(-24 * Mathf.Sin(progreso * Mathf.PI), 0, 0);
+        float patas = t < .92f ? -65 * Mathf.Sin(progreso * Mathf.PI) : -24;
+        if (pataDelanteraIzquierda != null) pataDelanteraIzquierda.localRotation = Quaternion.Euler(patas, 0, 0);
+        if (pataDelanteraDerecha != null) pataDelanteraDerecha.localRotation = Quaternion.Euler(patas, 0, 0);
+        if (cabeza != null) cabeza.localRotation = Quaternion.Euler(t < .92f ? 10 * progreso : 22 + Mathf.Sin((t - .92f) * 15) * 7, 0, 0);
+        if (mandibula != null) mandibula.localRotation = Quaternion.Euler(t < .92f ? 25 * progreso : 10 + Mathf.Abs(Mathf.Sin((t - .92f) * 14)) * 24, 0, 0);
     }
 }

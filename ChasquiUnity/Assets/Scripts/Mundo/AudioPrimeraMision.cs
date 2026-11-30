@@ -22,7 +22,8 @@ public sealed class AudioPrimeraMision : MonoBehaviour
         var segunda=GetComponent<SegundaMisionChaski>();
         var tercera=GetComponent<NivelTresChaski>();
         var sexta=GetComponent<NivelSeisChaski>();
-        jugador = primera != null ? primera.jugador : segunda!=null?segunda.jugador:tercera!=null?tercera.jugador:sexta!=null?sexta.jugador:GetComponent<NivelCincoChaski>()!=null?GetComponent<NivelCincoChaski>().jugador:GetComponent<NivelCuatroChaski>().jugador;
+        var posterior=GetComponent<NivelCampanaChaski>();
+        jugador = posterior != null ? posterior.jugador : primera != null ? primera.jugador : segunda!=null?segunda.jugador:tercera!=null?tercera.jugador:sexta!=null?sexta.jugador:GetComponent<NivelCincoChaski>()!=null?GetComponent<NivelCincoChaski>().jugador:GetComponent<NivelCuatroChaski>().jugador;
         cuerpo = jugador.GetComponent<CharacterController>();
         agacharse = jugador.GetComponent<AgacharseChasqui>();
         anterior = jugador.transform.position;

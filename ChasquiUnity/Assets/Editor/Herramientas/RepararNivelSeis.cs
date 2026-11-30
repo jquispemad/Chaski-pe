@@ -8,6 +8,38 @@ public static class RepararNivelSeis
 {
     const string Ruta = ConstruirOjosDelPuma.Ruta;
 
+    [MenuItem("Chasqui/Validar unión y meta de niveles 5 y 6")]
+    public static void ValidarUnionYMeta()
+    {
+        var cinco = EditorSceneManager.OpenScene("Assets/Scenes/Campana/Nivel05_MontanaSagrada.unity", OpenSceneMode.Single);
+        var nivelCinco = cinco.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<NivelCincoChaski>(true)).First();
+        var sueloCinco = cinco.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<Terrain>(true)).First();
+        var linea = nivelCinco.circulo.GetComponent<LineRenderer>();
+        if (linea == null || !linea.enabled || !nivelCinco.circulo.gameObject.activeSelf || linea.positionCount < 32)
+            throw new System.Exception("La meta del nivel 5 no tiene círculo visible.");
+        for (int i = 0; i < linea.positionCount; i += 8)
+        {
+            var p = linea.GetPosition(i);
+            float suelo = sueloCinco.SampleHeight(p) + sueloCinco.transform.position.y;
+            if (p.y < suelo + .09f || p.y > suelo + .25f) throw new System.Exception("Círculo del nivel 5 fuera de la superficie.");
+        }
+        var seis = EditorSceneManager.OpenScene(Ruta, OpenSceneMode.Single);
+        var nivelSeis = seis.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<NivelSeisChaski>(true)).First();
+        var entrada = seis.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<Terrain>(true)).First(t => t != nivelSeis.bosque);
+        float borde = entrada.transform.position.z + entrada.terrainData.size.z;
+        if (Mathf.Abs(borde - nivelSeis.bosque.transform.position.z) > .001f) throw new System.Exception("Los terrenos se solapan o tienen hueco.");
+        for (float x = -55; x <= 55; x += 5)
+        {
+            var p = new Vector3(x, 0, borde);
+            float a = entrada.SampleHeight(p) + entrada.transform.position.y;
+            float b = nivelSeis.bosque.SampleHeight(p) + nivelSeis.bosque.transform.position.y;
+            if (Mathf.Abs(a - b) > .15f) throw new System.Exception("Desnivel en la unión x=" + x + ": " + (a - b));
+        }
+        if (nivelSeis.recursos == null || nivelSeis.recursos.Length < 12 || nivelSeis.pumasExtra == null || nivelSeis.pumasExtra.Length != 4)
+            throw new System.Exception("Faltan provisiones o pumas del nivel 6.");
+        Debug.Log("NIVELES05_06_VALIDADOS: círculo final visible, unión continua, provisiones y cinco pumas.");
+    }
+
     [InitializeOnLoadMethod]
     static void Preparar() => EditorApplication.update += EsperarModoEdicion;
 
@@ -39,6 +71,35 @@ public static class RepararNivelSeis
         var terrenos = escena.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<Terrain>()).ToArray();
         var bosque = terrenos.First(t => t.name == "Terreno · bosque andino");
         var anterior = terrenos.First(t => t != bosque);
+        // El terreno copiado del nivel 5 llegaba hasta z=530 y se superponía
+        // cinco metros con el bosque que empieza en z=525: de ahí la cresta.
+        // Se crea una copia exclusiva del nivel 6 que conserva las alturas
+        // mundiales y termina exactamente donde empieza el nuevo terreno.
+        const string rutaEntrada = "Assets/Niveles/OjosPuma/TerrenoEntradaNivel06.asset";
+        var origenEntrada = AssetDatabase.LoadAssetAtPath<TerrainData>("Assets/Niveles/MontanaSagrada/Terreno.asset");
+        if (origenEntrada == null) throw new System.Exception("Falta el terreno original del nivel 5.");
+        var terrenoEntrada = AssetDatabase.LoadAssetAtPath<TerrainData>(rutaEntrada);
+        if (terrenoEntrada == null)
+        {
+            terrenoEntrada = Object.Instantiate(origenEntrada);
+            terrenoEntrada.name = "Entrada sin superposición · nivel 6";
+            AssetDatabase.CreateAsset(terrenoEntrada, rutaEntrada);
+        }
+        Vector3 tamano = origenEntrada.size;
+        terrenoEntrada.size = new Vector3(tamano.x, tamano.y, 525f - anterior.transform.position.z);
+        int resolucionEntrada = terrenoEntrada.heightmapResolution;
+        var alturasEntrada = new float[resolucionEntrada, resolucionEntrada];
+        for (int z = 0; z < resolucionEntrada; z++)
+        {
+            float mundoZ = anterior.transform.position.z + z * terrenoEntrada.size.z / (resolucionEntrada - 1);
+            float v = Mathf.Clamp01((mundoZ - anterior.transform.position.z) / tamano.z);
+            for (int x = 0; x < resolucionEntrada; x++)
+                alturasEntrada[z, x] = origenEntrada.GetInterpolatedHeight(x / (float)(resolucionEntrada - 1), v) / tamano.y;
+        }
+        terrenoEntrada.SetHeights(0, 0, alturasEntrada);
+        anterior.terrainData = terrenoEntrada;
+        anterior.GetComponent<TerrainCollider>().terrainData = terrenoEntrada;
+        EditorUtility.SetDirty(terrenoEntrada);
         var datos = bosque.terrainData;
         int n = datos.heightmapResolution;
         var alturas = new float[n, n];
@@ -165,3 +226,4 @@ public static class RepararNivelSeis
         return objeto;
     }
 }
+
