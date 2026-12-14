@@ -4,7 +4,7 @@ La carpeta que se abre en Unity Hub es `ChasquiUnity`, no la raíz del repositor
 
 ## Unity / Assets
 
-- `Scenes/Inicio` contiene la portada y el menú. `Scenes/Campana` contiene los niveles 1 y 2. `Scenes/Borradores` conserva el Valle y `Scenes/Personaje` contiene la escena de inspección del personaje.
+- `Scenes/Inicio` contiene la portada y el menú. `Scenes/Campana` contiene las doce escenas de la campaña. `Scenes/Borradores` conserva el Valle y `Scenes/Personaje` contiene la escena de inspección del personaje.
 - `Personajes/Chasqui`: modelos importados, prefab, animaciones, materiales y mallas del personaje.
 - `Niveles/Valle`: terreno, puente y recursos del primer nivel.
 - `Resources/EstiloInca`: estilo de texto; las fuentes se preparan localmente.
@@ -22,6 +22,8 @@ del editor todavía los utilizan. No eliminarlos solo por su nombre.
 
 ## Archivos locales excluidos
 
-`Library`, `Temp`, `Logs`, `UserSettings`, `Assets/_Recovery`, cachés de Blender,
+`Library`, `Temp`, `Logs`, `UserSettings`, `Builds`, `Assets/_Recovery`, cachés de Blender,
 accesos directos de Windows y copias automáticas no se suben. Se mantienen en la
 computadora; Unity reconstruye sus cachés cuando sea necesario.
+
+`PRESENTACION`, `Informe` y `voice-audio` son materiales locales fuera de la entrega del juego.

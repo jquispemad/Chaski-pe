@@ -8,7 +8,7 @@
 
 ## Dirección del proyecto
 
-**Inicio implementado:** `Assets/Scenes/Inicio/InicioChaski.unity` contiene portada, menú principal, resumen narrativo, historieta ilustrada y controles de volumen. Nueva partida reproduce la historieta (con opción de omitir) y comienza el nivel 1; Continuar utiliza el progreso disponible. Las ilustraciones son fondos y los textos y botones son interactivos en Unity. La navegación hacia los niveles existentes requiere una revisión integral después de los cambios de campaña descritos aquí; no afirmar que los niveles 7–12 ya están construidos.
+**Inicio implementado:** `Assets/Scenes/Inicio/InicioChaski.unity` contiene portada, menú principal, historia completa, introducción ilustrada y controles de volumen. Nueva partida reproduce la introducción (con opción de omitir) y comienza el nivel 1; Continuar utiliza el progreso disponible. Las ilustraciones son fondos y los textos y botones son interactivos en Unity. Las doce escenas de campaña están incluidas en la compilación Windows, pero su calidad y recorrido completo todavía necesitan pruebas de juego.
 
 La historia de Wayra transcurre en 1533. Su misión, el desvío local de mensajes y los personajes son ficticios. Cusco, Apurímac y Vilcashuamán orientan la ruta antes del descenso a la costa; cada mapa representa solo un tramo, con relevos y el paso de días entre regiones. El juego no presentará una conspiración inventada como explicación histórica de la caída del Tawantinsuyu.
 
@@ -16,7 +16,7 @@ La introducción es una historieta. La **primera escena jugable** es el pueblo e
 
 El **nivel 2** continúa en tercera persona en un recorrido diseñado para su misión. **Nivel01_Valle** queda como borrador de referencia. De él podemos reutilizar el personaje, senderos, piedras, vegetación, letreros, casas, materiales y el puente pequeño según lo que necesite cada nivel. El gran puente del nivel 4 tendrá su propio cruce. Antes de devolver el control en el nivel 2, un plano muestra la salida de la posta desde atrás de Wayra y aparecen las ayudas de cámara y salto.
 
-**Implementación actual.** El proyecto tiene escenas de trabajo para los niveles 1–6, además del Valle como borrador reutilizable. Este documento es la dirección narrativa y jugable; no certifica que cada escena esté completa. Los niveles 7–12 están descritos aquí para construirlos posteriormente.
+**Implementación actual.** El proyecto tiene escenas de trabajo para los niveles 1–12, además del Valle como borrador reutilizable. Este documento es la dirección narrativa y jugable; la existencia de una escena no certifica que esté terminada o libre de errores.
 
 ## Resumen de los 12 niveles
 
@@ -33,7 +33,7 @@ El **nivel 2** continúa en tercera persona en un recorrido diseñado para su mi
 11. **Donde termina la montaña:** Cruza las lomas con garúa, alcanza el valle costero y ve por primera vez el mar; reúne pruebas antes de la entrega.
 12. **El silencio del pututu:** Llega a una posta administrativa de la costa, descubre quién desvió mensajes locales y entrega el quipu; la noticia histórica de la muerte de Atahualpa llega por otro relevo y Wayra vuelve a activar la red de mensajeros.
 
-Los niveles 1–6 cuentan con escenas de trabajo que requieren pruebas y mejoras antes de considerarse definitivas. Los niveles 7–12 son diseño pendiente de implementación. La intriga, los personajes, la ruta concreta y el sabotaje son ficción situada en 1533. El viaje entre la sierra y la costa abarca más distancia y tiempo que lo mostrado en cada mapa; las transiciones y los relevos lo harán explícito.
+Los niveles 1–12 cuentan con escenas de trabajo que requieren pruebas y mejoras antes de considerarse definitivas. La intriga, los personajes, la ruta concreta y el sabotaje son ficción situada en 1533. El viaje entre la sierra y la costa abarca más distancia y tiempo que lo mostrado en cada mapa; las transiciones y los relevos lo harán explícito.
 
 ## Historia completa de Wayra
 

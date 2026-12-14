@@ -14,6 +14,7 @@ public sealed class InicioJuegoChaski:MonoBehaviour
     static readonly string[] nombresNivel={"", "La primera misión", "Primer recorrido", "Valle de los vientos", "Puente del abismo", "Montaña sagrada", "Los ojos del puma", "Senda de neblina", "Riscos rebeldes", "Puna helada", "Descenso peligroso", "Lomas del mar", "Último mensaje"};
     bool comenzar;
     float volumen;
+    Vector2 desplazamientoHistoria;
     readonly string[][] dialogos={
         new[]{"Al amanecer, Wayra se presenta en el chaskiwasi.","RELEVISTA: Recibe este quipu y lleva el recado a la siguiente posta.","El mensaje también se transmite de palabra. Wayra escucha con atención."},
         new[]{"RELEVISTA: El paso del río está abierto. Ya pueden enviar las provisiones.","RELEVISTA: Sigue el sendero y anuncia tu llegada con el pututu.","WAYRA: Así lo haré. El mensaje llegará a la próxima posta."},
@@ -85,10 +86,9 @@ public sealed class InicioJuegoChaski:MonoBehaviour
         if(Boton(new Rect(81,215,390,62),"Continuar",continuar))Cargar(EscenaParaContinuar());
         if(Boton(new Rect(81,291,390,62),"Nueva partida")){comenzar=true;pagina=0;pantalla=3;}
         if(Boton(new Rect(81,367,390,62),"Historia"))pantalla=2;
-        if(Boton(new Rect(81,443,390,62),"Historieta")){comenzar=false;pagina=0;pantalla=3;}
-        if(Boton(new Rect(81,519,390,62),"Elegir nivel"))pantalla=5;
-        if(Boton(new Rect(81,595,390,62),"Opciones"))pantalla=4;
-        if(Boton(new Rect(81,671,390,62),"Salir"))
+        if(Boton(new Rect(81,443,390,62),"Elegir nivel"))pantalla=5;
+        if(Boton(new Rect(81,519,390,62),"Opciones"))pantalla=4;
+        if(Boton(new Rect(81,595,390,62),"Salir"))
         {
             #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying=false;
@@ -115,10 +115,22 @@ public sealed class InicioJuegoChaski:MonoBehaviour
     void Historia(float w,float h)
     {
         var r=new Rect(w*.09f,45,w*.82f,h-90);Marco(r,"EL CAMINO DE WAYRA");
-        string historia="En los Andes del siglo XV, las postas y sus relevos mantienen vivos los mensajes del Tahuantinsuyo. Wayra, un joven corredor de una comunidad cercana a Cusco, está a punto de recibir su primer encargo.\n\nSu camino comienza entre viviendas y cultivos. Más adelante deberá llevar un quipu y un recado oral a la siguiente posta: el paso del río está abierto y pueden enviar provisiones.\n\nPero al llegar descubrirá que el corredor encargado del relevo todavía no ha regresado. La búsqueda de una respuesta lo conducirá hacia los valles y los puentes del camino.\n\nCada entrega es una responsabilidad. Cada posta abre una nueva pregunta.\n\nWayra y su aventura son ficticios. El paisaje y el sistema de relevos inspiran el mundo del juego.";
-        GUI.Label(new Rect(r.x+55,r.y+115,r.width-110,r.height-240),historia,Estilo(25));
+        const string historia =
+            "Año 1533. En una comunidad cercana a Cusco, Wayra recibe su primer encargo como chaski: llevar un quipu y un recado oral a la siguiente posta. El paso del río está abierto y las provisiones pueden continuar su camino. Para llegar, atraviesa el pueblo, sus cultivos y los senderos de la sierra.\n\n"+
+            "En la posta descubre que el relevista esperado no ha regresado. Wayra sigue la pista por un valle ventoso, cruza un arroyo y administra la coca, la cancha, el ch'arki y el agua que guarda en su chuspa. En una quebrada encuentra la chuspa y una sandalia de otro corredor, pero no sabe qué le ocurrió.\n\n"+
+            "Al ascender a la montaña, un viajero herido le cuenta que algunos hombres buscan a los mensajeros. Wayra atraviesa el bosque, evita a un puma y hace sonar su pututu. La respuesta lo guía hacia una posta entre la neblina, donde restaura una señal interrumpida. Más adelante, cruza riscos, ayuda a viajeros y recupera un registro de entregas alterado.\n\n"+
+            "En la puna, una especialista compara los registros y advierte que algunos avisos fueron desviados. Wayra protege el quipu auténtico y desciende por caminos vigilados. Tras varios días y relevos entre regiones, llega a las lomas de la costa, abre el paso de una acequia y entrega las pruebas a una encargada de confianza.\n\n"+
+            "En la última posta encuentra la cuerda de señal cortada. Reúne testimonios y muestra el registro a un especialista en quipus. Un funcionario de esta historia había aprovechado la crisis para desviar mensajes; al descubrirlo, la señal del camino vuelve a funcionar. Wayra toca el pututu y otras postas responden.\n\n"+
+            "Entonces llega un chaski agotado con una noticia que Wayra no puede cambiar: Atahualpa ha muerto en Cajamarca. El camino continúa entre incertidumbre y pérdida. Wayra permanece junto a quienes siguen llevando avisos hacia la sierra y la costa. El último sonido del pututu recibe una respuesta lejana.\n\n"+
+            "Wayra, los personajes y esta misión son ficticios. El Qhapaq Ñan, los relevos de chaskis y la muerte de Atahualpa pertenecen al contexto histórico; el juego no presenta esta aventura como un hecho documentado.";
+        var textoHistoria=Estilo(23);
+        float ancho=r.width-140;
+        float altoTexto=textoHistoria.CalcHeight(new GUIContent(historia),ancho)+24;
+        var zona=new Rect(r.x+55,r.y+112,r.width-110,r.height-235);
+        desplazamientoHistoria=GUI.BeginScrollView(zona,desplazamientoHistoria,new Rect(0,0,ancho,altoTexto));
+        GUI.Label(new Rect(0,0,ancho,altoTexto),historia,textoHistoria);
+        GUI.EndScrollView();
         if(Boton(new Rect(r.x+55,r.yMax-100,240,55),"Volver"))pantalla=1;
-        if(Boton(new Rect(r.xMax-355,r.yMax-100,300,55),"Ver historieta")){comenzar=false;pagina=0;pantalla=3;}
     }
     void Historieta(float w,float h)
     {
